@@ -12,8 +12,6 @@ Sin token de color: el logo de la liga, que es un SVG oficial con sus propios co
 
 La columna «Descripción en Figma» se copia tal cual en el campo Description de cada variable. La code syntax de cada token es su nombre como variable CSS de Tailwind v4: el espacio de nombres que Tailwind espera (`--color-`, `--spacing-`, `--radius-`, `--text-`), el prefijo `standings` y el nombre del token con guiones en lugar de barras: `color/zone/relegation` → `var(--color-standings-zone-relegation)`. Así Tailwind genera la clase `bg-standings-zone-relegation`. Las variables están declaradas en `@theme` de `src/index.css`.
 
-Pendiente: la code syntax de las variables de Figma todavía tiene el nombre antiguo (`--standings-color-...`) y hay que actualizarla para que coincida con el código.
-
 | Token semántico | Apunta a | Uso | Descripción en Figma |
 | --- | --- | --- | --- |
 | `color/background/page` | `white` | Fondo de página | Fondo de página. |
