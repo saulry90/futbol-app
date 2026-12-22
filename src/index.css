@@ -1,1 +1,142 @@
 @import "tailwindcss";
+
+/* Tokens del design system (Figma). Hay dos pasos:
+   1. :root guarda los valores, con los mismos nombres que en Figma.
+   2. @theme los conecta con Tailwind para poder usarlos como clases. */
+
+:root {
+  /* Primitivos: la paleta base. No se usan directamente en los componentes.
+     Ojo: los valores son los de Figma, no los de Tailwind con el mismo nombre. */
+  --primitives-white: #ffffff;
+  --primitives-black: #000000;
+  --primitives-neutral-100: #f3f4f6;
+  --primitives-neutral-500: #6b7280;
+  --primitives-neutral-900: #111827;
+  --primitives-blue-600: #2563eb;
+  --primitives-amber-500: #f59e0b;
+  --primitives-green-500: #75c03c;
+  --primitives-red-600: #dc2626;
+  --primitives-red-700: #cd0000;
+
+  /* Colores semánticos: para qué se usa cada color. */
+  --standings-color-background-page: var(--primitives-white);
+  --standings-color-text-primary: var(--primitives-neutral-900);
+  --standings-color-text-secondary: var(--primitives-neutral-500);
+  --standings-color-text-inverse: var(--primitives-white);
+  --standings-color-surface-subtle: var(--primitives-neutral-100);
+  --standings-color-surface-inverse: var(--primitives-black);
+  --standings-color-surface-dark: var(--primitives-neutral-900);
+  --standings-color-surface-points-badge: var(--primitives-neutral-900);
+  --standings-color-zone-champions-league: var(--primitives-blue-600);
+  --standings-color-zone-europa-league: var(--primitives-amber-500);
+  --standings-color-zone-conference-league: var(--primitives-green-500);
+  --standings-color-zone-relegation: var(--primitives-red-600);
+  --standings-color-zone-none: var(--primitives-black);
+  --standings-color-brand-sports: var(--primitives-red-700);
+  --standings-color-action-selected: var(--primitives-neutral-900);
+  --standings-color-action-focus: var(--primitives-red-700);
+
+  /* Espacio */
+  --standings-space-0: 0px;
+  --standings-space-4: 4px;
+  --standings-space-8: 8px;
+  --standings-space-12: 12px;
+  --standings-space-16: 16px;
+  --standings-space-20: 20px;
+  --standings-space-24: 24px;
+  --standings-space-28: 28px;
+  --standings-space-32: 32px;
+  --standings-space-36: 36px;
+  --standings-space-40: 40px;
+  --standings-space-44: 44px;
+  --standings-space-48: 48px;
+  --standings-space-52: 52px;
+  --standings-space-56: 56px;
+  --standings-space-60: 60px;
+  --standings-space-64: 64px;
+
+  /* Radios */
+  --standings-radius-0: 0px;
+  --standings-radius-4: 4px;
+  --standings-radius-8: 8px;
+  --standings-radius-16: 16px;
+  --standings-radius-999: 999px;
+}
+
+/* El prefijo decide qué clases crea Tailwind: --color-* crea bg-*, text-*...;
+   --spacing-* crea p-*, gap-*...; --radius-* crea rounded-*.
+   "inline" hace que la clase apunte directamente a la variable de :root. */
+@theme inline {
+  /* Ejemplo: bg-standings-zone-relegation */
+  --color-standings-background-page: var(--standings-color-background-page);
+  --color-standings-text-primary: var(--standings-color-text-primary);
+  --color-standings-text-secondary: var(--standings-color-text-secondary);
+  --color-standings-text-inverse: var(--standings-color-text-inverse);
+  --color-standings-surface-subtle: var(--standings-color-surface-subtle);
+  --color-standings-surface-inverse: var(--standings-color-surface-inverse);
+  --color-standings-surface-dark: var(--standings-color-surface-dark);
+  --color-standings-surface-points-badge: var(--standings-color-surface-points-badge);
+  --color-standings-zone-champions-league: var(--standings-color-zone-champions-league);
+  --color-standings-zone-europa-league: var(--standings-color-zone-europa-league);
+  --color-standings-zone-conference-league: var(--standings-color-zone-conference-league);
+  --color-standings-zone-relegation: var(--standings-color-zone-relegation);
+  --color-standings-zone-none: var(--standings-color-zone-none);
+  --color-standings-brand-sports: var(--standings-color-brand-sports);
+  --color-standings-action-selected: var(--standings-color-action-selected);
+  --color-standings-action-focus: var(--standings-color-action-focus);
+
+  /* Ejemplo: p-standings-16, gap-standings-8 */
+  --spacing-standings-0: var(--standings-space-0);
+  --spacing-standings-4: var(--standings-space-4);
+  --spacing-standings-8: var(--standings-space-8);
+  --spacing-standings-12: var(--standings-space-12);
+  --spacing-standings-16: var(--standings-space-16);
+  --spacing-standings-20: var(--standings-space-20);
+  --spacing-standings-24: var(--standings-space-24);
+  --spacing-standings-28: var(--standings-space-28);
+  --spacing-standings-32: var(--standings-space-32);
+  --spacing-standings-36: var(--standings-space-36);
+  --spacing-standings-40: var(--standings-space-40);
+  --spacing-standings-44: var(--standings-space-44);
+  --spacing-standings-48: var(--standings-space-48);
+  --spacing-standings-52: var(--standings-space-52);
+  --spacing-standings-56: var(--standings-space-56);
+  --spacing-standings-60: var(--standings-space-60);
+  --spacing-standings-64: var(--standings-space-64);
+
+  /* Ejemplo: rounded-standings-8 */
+  --radius-standings-0: var(--standings-radius-0);
+  --radius-standings-4: var(--standings-radius-4);
+  --radius-standings-8: var(--standings-radius-8);
+  --radius-standings-16: var(--standings-radius-16);
+  --radius-standings-999: var(--standings-radius-999);
+
+  /* Estilos de texto. Ejemplo: font-standings text-standings-body-sm-semibold
+     La clase text-* aplica tamaño, interlineado y peso a la vez.
+     "normal" equivale al interlineado automático de Figma. */
+  --font-standings: 'Inter', sans-serif;
+
+  --text-standings-display-xl-black: 2.25rem; /* 36px */
+  --text-standings-display-xl-black--line-height: normal;
+  --text-standings-display-xl-black--font-weight: 900;
+
+  --text-standings-rank-md-bold: 1.125rem; /* 18px */
+  --text-standings-rank-md-bold--line-height: normal;
+  --text-standings-rank-md-bold--font-weight: 700;
+
+  --text-standings-heading-sm-bold: 1rem; /* 16px */
+  --text-standings-heading-sm-bold--line-height: normal;
+  --text-standings-heading-sm-bold--font-weight: 700;
+
+  --text-standings-body-sm-semibold: 0.875rem; /* 14px */
+  --text-standings-body-sm-semibold--line-height: normal;
+  --text-standings-body-sm-semibold--font-weight: 600;
+
+  --text-standings-body-sm-regular: 0.875rem; /* 14px */
+  --text-standings-body-sm-regular--line-height: normal;
+  --text-standings-body-sm-regular--font-weight: 400;
+
+  --text-standings-label-xs-semibold: 0.75rem; /* 12px */
+  --text-standings-label-xs-semibold--line-height: normal;
+  --text-standings-label-xs-semibold--font-weight: 600;
+}
