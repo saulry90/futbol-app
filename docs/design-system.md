@@ -1,0 +1,363 @@
+# Documentación del design system – Clasificación ESPN
+
+20 dic 2026 · @saulry
+
+## Fundamentos
+
+La colección `standings` tiene 38 variables: 16 colores que apuntan a los 10 de la colección primitives, 17 valores de espaciado y 5 radios. Todos están enlazados a variables. Tiene un solo modo (light), que es lo que permite el plan Starter.
+
+### Color
+
+Sin token de color: el logo de la liga, que es un SVG oficial con sus propios colores.
+
+La columna «Descripción en Figma» se copia tal cual en el campo Description de cada variable. La code syntax de cada token es su nombre como variable CSS de Tailwind v4: el espacio de nombres que Tailwind espera (`--color-`, `--spacing-`, `--radius-`, `--text-`), el prefijo `standings` y el nombre del token con guiones en lugar de barras: `color/zone/relegation` → `var(--color-standings-zone-relegation)`. Así Tailwind genera la clase `bg-standings-zone-relegation`. Las variables están declaradas en `@theme` de `src/index.css`.
+
+Pendiente: la code syntax de las variables de Figma todavía tiene el nombre antiguo (`--standings-color-...`) y hay que actualizarla para que coincida con el código.
+
+| Token semántico | Apunta a | Uso | Descripción en Figma |
+| --- | --- | --- | --- |
+| `color/background/page` | `white` | Fondo de página | Fondo de página. |
+| `color/text/primary` | `neutral/900` | Texto principal | Texto principal. |
+| `color/text/secondary` | `neutral/500` | Texto de apoyo | Texto secundario. |
+| `color/text/inverse` | `white` | Texto sobre fondo oscuro | Texto sobre fondos oscuros. |
+| `color/surface/subtle` | `neutral/100` | Superficie suave | Fondo suave de superficies secundarias. |
+| `color/surface/inverse` | `black` | Cabecera de página y pie | Fondo de máximo contraste. |
+| `color/surface/dark` | `neutral/900` | Cabecera de tabla y leyenda | Fondo oscuro de bloques de cabecera. |
+| `color/surface/points-badge` | `neutral/900` | Insignia de puntos | Fondo de la insignia de puntos. |
+| `color/zone/champions-league` | `blue/600` | Zona Champions | Indicador de la zona de Champions League. |
+| `color/zone/europa-league` | `amber/500` | Zona Europa League | Indicador de la zona de Europa League. |
+| `color/zone/conference-league` | `green/500` | Zona Conference League | Indicador de la zona de Conference League. |
+| `color/zone/relegation` | `red/600` | Descenso | Indicador de la zona de descenso. |
+| `color/zone/none` | `black` | Equipo sin zona | Indicador de equipo sin zona. |
+| `color/brand/sports` | `red/700` | Barra superior deportiva | Color de marca deportiva. |
+| `color/action/selected` | `neutral/900` | Elemento seleccionado | Elemento seleccionado. |
+| `color/action/focus` | `red/700` | Contorno de foco de teclado | Contorno de foco de teclado. |
+
+| Primitivo | Valor |
+| --- | --- |
+| `white` | #FFFFFF |
+| `black` | #000000 |
+| `neutral/100` | #F3F4F6 |
+| `neutral/500` | #6B7280 |
+| `neutral/900` | #111827 |
+| `blue/600` | #2563EB |
+| `amber/500` | #F59E0B |
+| `green/500` | #75C03C |
+| `red/600` | #DC2626 |
+| `red/700` | #CD0000 |
+
+Los 10 primitivos no llevan descripción: son la paleta base y solo se usan a través de los tokens semánticos. Los valores válidos son los de esta tabla, aunque Tailwind tenga colores con el mismo nombre. En código los primitivos llevan el prefijo `standings` para no pisar los de Tailwind: `neutral/900` → `--color-standings-neutral-900`.
+
+### Tipografía
+
+Los 6 estilos usan Inter con interlineado automático y el prefijo `standings/type/`.
+
+En código, cada estilo es un único token `--text-standings-<nombre>` que reúne tamaño, peso (`--font-weight`) e interlineado `normal`, y genera una sola clase: `body-sm/semibold` → `text-standings-body-sm-semibold`. Inter se carga con el paquete `@fontsource-variable/inter` y es la fuente principal de toda la app (`--font-sans`).
+
+| Estilo | Peso | Tamaño | Descripción en Figma |
+| --- | --- | --- | --- |
+| `display-xl/black` | Black | 36 px | Título grande de la página. |
+| `rank-md/bold` | Bold | 18 px | Posición del equipo (1, 2, 3…) en la fila. |
+| `heading-sm/bold` | Bold | 16 px | Texto de la barra de deporte y temporada en la cabecera de la página. |
+| `body-sm/semibold` | Semi Bold | 14 px | Nombre de equipo y puntos en las filas de la tabla, y etiquetas de las pestañas de liga. |
+| `body-sm/regular` | Regular | 14 px | Datos numéricos de la tabla o texto de apoyo. |
+| `label-xs/semibold` | Semi Bold | 12 px | Cabeceras de columna de la tabla, textos de la leyenda y pie de página. |
+
+### Espacio y radios
+
+Todos los espaciados, gaps y radios de componentes y pantallas están enlazados a estas variables. La code syntax sigue la misma regla que los colores: el espaciado usa `--spacing-` (`space/16` → `var(--spacing-standings-16)`, con clases como `p-standings-16` o `gap-standings-16`) y los radios usan `--radius-` (`radius/8` → `var(--radius-standings-8)`, con la clase `rounded-standings-8`). En código los valores van en rem, salvo `radius/999`, que va en px. Solo se han trasladado los tokens en uso: la escala reservada no está en `src/index.css`.
+
+| Token | Valor | Descripción en Figma |
+| --- | --- | --- |
+| `space/0` | 0 | Sin separación. |
+| `space/4` | 4 | Separación mínima entre elementos relacionados. |
+| `space/8` | 8 | Separación pequeña entre elementos. |
+| `space/12` | 12 | Separación media en componentes compactos. |
+| `space/16` | 16 | Separación del contenido de un bloque. |
+| `space/24` | 24 | Separación entre bloques de la página y entre grupos de columnas en móvil. |
+| `space/28` | 28 | Margen lateral de la página en tablet. |
+| `space/32` | 32 | Separación entre columnas de estadísticas en escritorio y tablet. |
+| `space/36` | 36 | Separación entre secciones de la página en tablet y móvil. |
+| `space/48` | 48 | Separación entre secciones de la página en escritorio y entre grupos de columnas en escritorio y tablet. |
+| `space/20`, `40`, `44`, `52`, `56`, `60` y `64` | 20 a 64 | Escala reservada, sin uso confirmado. |
+| `radius/0` | 0 | Sin redondeo. |
+| `radius/8` | 8 | Esquinas redondeadas de elementos pequeños. |
+| `radius/999` | 999 | Formas circulares o píldoras. |
+| `radius/4` y `radius/16` | 4 y 16 | Escala reservada, sin uso confirmado. |
+
+## Componentes
+
+Cada componente sigue la misma plantilla: descripción, anatomía, propiedades, medidas y espaciado, color y tipografía, comportamiento y notas. Se omiten los apartados que no aplican. Las medidas «1000 px de referencia» son el ancho del componente; en las pantallas se usa FILL.
+
+---
+
+### page-header
+
+Cabecera de la página con barra de deporte, título, temporada y logo oficial.
+
+**Anatomía:** barra superior (icono y texto) y contenido (título y temporada a la izquierda, logo a la derecha).
+
+**Propiedades:** ninguna documentada.
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Alto 123 px en hug (27 de barra + 96 de contenido). Radio 0 | — |
+| Barra superior | Gap 4, padding vertical 4 | `space/4` |
+| Icono de la barra | 16 × 16, SVG | — |
+| Contenido | Padding 16 en ambos ejes, space between, recorte activado | `space/16` |
+| Logo | 64 × 64, radio 999, padding 8 | `radius/999`, `space/8` |
+| Artwork del logo | 40 × 42, SVG oficial | — |
+
+**Color y tipografía**
+
+| Elemento | Color | Estilo de texto |
+| --- | --- | --- |
+| Fondo | `color/surface/inverse` | — |
+| Barra superior | `color/brand/sports` | — |
+| Texto de la barra | `color/text/inverse` | `heading-sm/bold` |
+| Título | `color/text/inverse` | `display-xl/black` |
+| Temporada | `color/text/inverse` | `heading-sm/bold` |
+| Fondo del logo | `color/background/page` | — |
+| Artwork del logo | Sin token: SVG oficial con sus colores | — |
+
+---
+
+### page-footer
+
+Pie de página con el copyright.
+
+**Anatomía:** un texto.
+
+**Propiedades:** ninguna, sin variantes.
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Alto 31 px en hug, padding vertical 8. Ancho 1000 px de referencia | `space/8` |
+
+**Color y tipografía**
+
+| Elemento | Color | Estilo de texto |
+| --- | --- | --- |
+| Fondo | `color/surface/inverse` | — |
+| Texto | `color/text/inverse` | `label-xs/semibold` |
+
+**Notas:** el año del copyright se actualiza a mano hasta que haya un script.
+
+---
+
+### league-tab
+
+Pestaña para elegir una liga. La propiedad state es activa o inactiva, y interaction cubre reposo, hover y foco.
+
+**Anatomía:** un texto, que llega desde la propiedad label.
+
+**Propiedades**
+
+| Propiedad | Valores | Por defecto |
+| --- | --- | --- |
+| `state` | active, inactive | — |
+| `interaction` | default, hover, focus | — |
+| `label` | Texto | «Liga» |
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Hug, 61 × 33 px según el texto | — |
+| Padding | 16 horizontal, 8 vertical | `space/16`, `space/8` |
+| Gap | 0 | `space/0` |
+| Radio | 999 | `radius/999` |
+
+**Color y tipografía**
+
+| Estado | Fondo | Texto |
+| --- | --- | --- |
+| active · default | `color/action/selected` | `color/text/inverse` |
+| active · hover | Sin cambio, ya está seleccionada | Sin cambio |
+| inactive · default | Sin fondo | `color/text/secondary` |
+| inactive · hover | `color/surface/subtle` | `color/text/primary` |
+| focus (ambos estados) | Contorno exterior de 2 px con `color/action/focus` | Igual que default |
+
+Texto con `body-sm/semibold` (14 px) en todos los estados.
+
+**Comportamiento:** el contorno de foco va por fuera del componente y debe verse sobre el fondo de la página. Cada instancia recibe su texto desde label, sin sobrescribir el texto del componente.
+
+**Notas:** el texto inactivo sobre blanco tiene un contraste de unos 4,8:1, que cumple AA para texto normal.
+
+---
+
+### league-tabs
+
+Fila de pestañas para cambiar de liga.
+
+**Anatomía:** cuatro instancias de league-tab llamadas league-tabs\_\_tab: La Liga (activa), Premier League, Bundesliga y Serie A (inactivas), cada una con su texto en label.
+
+**Propiedades:** ninguna documentada.
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Auto layout horizontal sin ajuste de línea, recorte activado. Ancho 1000 px de referencia | — |
+| Gap | 8 | `space/8` |
+| Padding | 0 | `space/0` |
+
+**Color y tipografía:** los de league-tab.
+
+**Comportamiento:** en escritorio y tablet caben las cuatro pestañas. En móvil la fila hace scroll horizontal y Serie A queda parcialmente oculta como pista. El scroll se implementa en código; en Figma no hay prototipo.
+
+---
+
+### standings-table-header
+
+Cabecera de la tabla de clasificación con posición, equipo, PJ, G, E, P, DG y puntos. La propiedad device ajusta el espaciado de cada columna y oculta G, E y P en móvil.
+
+**Anatomía:** zone-spacer (sangría izquierda) y las columnas # · Equipo · PJ · G · E · P · DG · Pts. PJ a DG van en match-statistics, que junto con points forma statistics.
+
+**Propiedades**
+
+| Propiedad | Valores |
+| --- | --- |
+| `device` | desktop, tablet, mobile |
+
+**Medidas y espaciado**
+
+| Elemento | desktop y tablet | mobile | Token |
+| --- | --- | --- | --- |
+| Raíz | Alto fijo 40 px, ancho 1000 px de referencia, recorte activado | Igual | — |
+| Radio | 8 arriba, 0 abajo | Igual | `radius/8`, `radius/0` |
+| Padding | 0 izquierda (la sangría la da zone-spacer); 12 derecha, arriba y abajo | Igual | `space/12` |
+| Gap entre bloques | 16 | 12 | `space/16`, `space/12` |
+| Gap de statistics | 48 | 24 | `space/48`, `space/24` |
+| Gap de match-statistics | 32 | 4 | `space/32`, `space/4` |
+
+**Color y tipografía**
+
+| Elemento | Color | Estilo de texto |
+| --- | --- | --- |
+| Fondo | `color/surface/dark` | — |
+| Todos los textos | `color/text/inverse` | `label-xs/semibold` |
+
+**Comportamiento:** las variantes de device solo cambian el espaciado y la visibilidad de columnas. G, E y P se ocultan en mobile.
+
+---
+
+### standings-team-row
+
+Fila de la tabla de clasificación con posición, equipo, PJ, G, E, P, DG y puntos. La propiedad device ajusta el espaciado y oculta G, E y P en móvil. La propiedad is-highlighted aplica el fondo de color/surface/subtle.
+
+**Anatomía:** barra de zona · posición · escudo (standings-team-row\_\_crest) y equipo · PJ · G · E · P · DG · puntos. Igual que en la cabecera, PJ a DG van en match-statistics y, con points, forman statistics.
+
+**Propiedades**
+
+| Propiedad | Valores |
+| --- | --- |
+| `device` | desktop, tablet, mobile |
+| `is-highlighted` | true, false |
+
+**Medidas y espaciado**
+
+| Elemento | desktop y tablet | mobile | Token |
+| --- | --- | --- | --- |
+| Raíz | Alto fijo 48 px, ancho 1000 px de referencia, recorte activado, radio 0 | Igual | — |
+| Barra de zona | 6 × 48 px | Igual | — |
+| Padding | 0 izquierda (la sangría la da la barra de zona); 12 derecha, arriba y abajo | Igual | `space/12` |
+| Gap raíz | 16 | 12 | `space/16`, `space/12` |
+| Gap de statistics | 48 | 24 | `space/48`, `space/24` |
+| Gap de match-statistics | 32 | 4 | `space/32`, `space/4` |
+| Escudo | 22 × 26 px, imagen en modo Crop | Igual | — |
+| Círculo de puntos | 28 × 28 px, radio 999 | Igual | — |
+
+**Color y tipografía**
+
+| Elemento | Color | Estilo de texto |
+| --- | --- | --- |
+| Fondo | `color/background/page`; con is-highlighted, `color/surface/subtle` | — |
+| Barra de zona | `color/zone/*` según la posición; `color/zone/none` sin zona | — |
+| Posición | `color/text/primary` | `rank-md/bold` |
+| Equipo | `color/text/primary` | `body-sm/semibold` |
+| PJ, G, E, P y DG | `color/text/primary` | `body-sm/regular` |
+| Círculo de puntos | `color/surface/points-badge`, sin trazo | — |
+| Texto de puntos | `color/text/inverse` | `body-sm/semibold` |
+
+**Comportamiento:** G, E y P se ocultan en mobile. En standings-table, is-highlighted se activa en las filas impares.
+
+**Notas:** el escudo es una hoja con los 20 escudos; cada fila recorta el suyo con un override de la instancia. Es un dato de muestra, como nombres y cifras. De dónde saldrá el escudo en el código está por confirmar.
+
+---
+
+### standings-legend
+
+Leyenda de las zonas de la tabla: Champions League, Europa League, Conference League y Descenso.
+
+**Anatomía:** un elemento por zona, cada uno con un cuadrado y un texto.
+
+**Propiedades:** ninguna documentada.
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Alto en hug, 39 px (12 + 15 + 12). Ancho 1000 px de referencia | — |
+| Radio | 0 arriba, 8 abajo, para encajar con la cabecera | `radius/8` |
+| Padding y gap | 12, horizontal y vertical | `space/12` |
+| Elemento | Hug, 15 px de alto, gap 8 entre cuadrado y texto | `space/8` |
+| Cuadrado | 10 × 10 | — |
+
+**Color y tipografía**
+
+| Elemento | Color | Estilo de texto |
+| --- | --- | --- |
+| Fondo | `color/surface/dark` | — |
+| Cuadrado | `color/zone/*` de su zona | — |
+| Texto | `color/text/inverse` | `label-xs/semibold` |
+
+**Comportamiento:** la altura no es fija para que crezca en móvil, donde los elementos ocupan dos líneas.
+
+---
+
+### standings-table
+
+Tabla de clasificación con cabecera, 20 filas de muestra y leyenda. La propiedad device elige la variante de la cabecera y de las filas. Las filas impares activan is-highlighted.
+
+**Anatomía:** standings-table-header, standings-table\_\_body (20 instancias de standings-team-row en FILL) y standings-legend, apilados sin separación.
+
+**Propiedades**
+
+| Propiedad | Valores |
+| --- | --- |
+| `device` | desktop, tablet, mobile |
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Auto layout vertical, gap 0, padding 0, recorte activado. Ancho 1000 px de referencia | — |
+| Alto | Hug: 1039 px (40 + 20 × 48 + 39) | — |
+| Radio | 0 en la raíz; las esquinas las ponen la cabecera (arriba) y la leyenda (abajo) | `radius/8` |
+
+**Color y tipografía:** los de sus componentes. Filas impares (1, 3, 5…) con is-highlighted activado a mano. Los equipos sin zona usan `color/zone/none`, que se ve negro, y es lo esperado.
+
+**Comportamiento:** las tres variantes son iguales; cada una solo elige la variante de device de la cabecera y de las filas. En móvil la tabla mide 1066 px porque la leyenda ocupa dos líneas.
+
+---
+
+## Pantallas
+
+Tres marcos: standings/page/desktop-1440, standings/page/tablet-768 y standings/page/mobile-390. Cada uno apila page-header, page-main y page-footer con auto layout vertical, alto en Hug, padding 0, recorte activado y fondo color/background/page. La cabecera y el pie ocupan todo el ancho.
+
+page-main contiene league-tabs y standings-table (que incluye la leyenda). Ancho en Fill, alto en Hug y gap 24 entre las pestañas y la tabla.
+
+| Pantalla | Gap de la pantalla | page-main | Ancho de pestañas y tabla |
+| --- | --- | --- | --- |
+| Escritorio 1440 | 48 | Fill con ancho máximo 1000, centrado | 1000 |
+| Tablet 768 | 36 | Fill, padding lateral 28 | 712 |
+| Móvil 390 | 36 | Fill, padding lateral 16 | 358 |
+
+En móvil, la leyenda ocupa dos líneas y la tabla mide 1066 px de alto en lugar de 1039. Hug lo absorbe.
+
+Pestañas en móvil: Serie A queda fuera del ancho visible, como pista de desplazamiento. No hay prototipo de scroll en Figma por ahora; en el código serán desplazables en horizontal.
