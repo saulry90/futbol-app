@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 
+/* Tailwind busca nombres de clase en todos los archivos del proyecto.
+   Excluimos docs/ para que los ejemplos de la documentación no generen CSS. */
+@source not "../docs";
+
 /* Tokens del design system de Figma (colección "primitives").
    Son la paleta base: más adelante los tokens semánticos apuntarán a ellos. */
 @theme {
