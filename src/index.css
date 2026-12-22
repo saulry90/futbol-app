@@ -1,1 +1,89 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Tailwind busca nombres de clase en todos los archivos del proyecto.
+   Excluimos docs/ para que los ejemplos de la documentación no generen CSS. */
+@source not "../docs";
+
+/* Tokens del design system de Figma (colección "primitives").
+   Son la paleta base: más adelante los tokens semánticos apuntarán a ellos. */
+@theme {
+  --color-standings-white: #ffffff;
+  --color-standings-black: #000000;
+  --color-standings-neutral-100: #f3f4f6;
+  --color-standings-neutral-500: #6b7280;
+  --color-standings-neutral-900: #111827;
+  --color-standings-blue-600: #2563eb;
+  --color-standings-amber-500: #f59e0b;
+  --color-standings-green-500: #75c03c;
+  --color-standings-red-600: #dc2626;
+  --color-standings-red-700: #cd0000;
+
+  /* Tokens semánticos (colección "standings"): dicen para qué sirve cada color
+     y apuntan a un primitivo, igual que las variables enlazadas de Figma. */
+  --color-standings-background-page: var(--color-standings-white);
+  --color-standings-text-primary: var(--color-standings-neutral-900);
+  --color-standings-text-secondary: var(--color-standings-neutral-500);
+  --color-standings-text-inverse: var(--color-standings-white);
+  --color-standings-surface-subtle: var(--color-standings-neutral-100);
+  --color-standings-surface-inverse: var(--color-standings-black);
+  --color-standings-surface-dark: var(--color-standings-neutral-900);
+  --color-standings-surface-points-badge: var(--color-standings-neutral-900);
+  --color-standings-zone-champions-league: var(--color-standings-blue-600);
+  --color-standings-zone-europa-league: var(--color-standings-amber-500);
+  --color-standings-zone-conference-league: var(--color-standings-green-500);
+  --color-standings-zone-relegation: var(--color-standings-red-600);
+  --color-standings-zone-none: var(--color-standings-black);
+  --color-standings-brand-sports: var(--color-standings-red-700);
+  --color-standings-action-selected: var(--color-standings-neutral-900);
+  --color-standings-action-focus: var(--color-standings-red-700);
+
+  /* Espaciado (colección "standings"): solo los valores en uso.
+     Figma lo da en px; aquí va en rem (1rem = 16px) para respetar el tamaño
+     de letra del navegador, como hace la escala por defecto de Tailwind. */
+  --spacing-standings-0: 0;
+  --spacing-standings-4: 0.25rem;
+  --spacing-standings-8: 0.5rem;
+  --spacing-standings-12: 0.75rem;
+  --spacing-standings-16: 1rem;
+  --spacing-standings-24: 1.5rem;
+  --spacing-standings-28: 1.75rem;
+  --spacing-standings-32: 2rem;
+  --spacing-standings-36: 2.25rem;
+  --spacing-standings-48: 3rem;
+
+  /* Radios (colección "standings"): solo los valores en uso. */
+  --radius-standings-0: 0;
+  --radius-standings-8: 0.5rem;
+  --radius-standings-999: 999px;
+
+  /* Tipografía: Inter (variable) con la fuente del sistema como respaldo. */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Estilos de texto (prefijo "standings/type/" en Figma). Cada token reúne
+     tamaño, peso e interlineado, y genera una sola clase por estilo.
+     El interlineado "normal" equivale al "automático" de Figma. */
+  --text-standings-display-xl-black: 2.25rem;
+  --text-standings-display-xl-black--font-weight: 900;
+  --text-standings-display-xl-black--line-height: normal;
+
+  --text-standings-rank-md-bold: 1.125rem;
+  --text-standings-rank-md-bold--font-weight: 700;
+  --text-standings-rank-md-bold--line-height: normal;
+
+  --text-standings-heading-sm-bold: 1rem;
+  --text-standings-heading-sm-bold--font-weight: 700;
+  --text-standings-heading-sm-bold--line-height: normal;
+
+  --text-standings-body-sm-semibold: 0.875rem;
+  --text-standings-body-sm-semibold--font-weight: 600;
+  --text-standings-body-sm-semibold--line-height: normal;
+
+  --text-standings-body-sm-regular: 0.875rem;
+  --text-standings-body-sm-regular--font-weight: 400;
+  --text-standings-body-sm-regular--line-height: normal;
+
+  --text-standings-label-xs-semibold: 0.75rem;
+  --text-standings-label-xs-semibold--font-weight: 600;
+  --text-standings-label-xs-semibold--line-height: normal;
+}
