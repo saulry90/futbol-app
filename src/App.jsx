@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Footer from './components/Footer'
 import Header from './components/Header'
 import LeagueNav from './components/LeagueNav'
 import StandingsTable from './components/StandingsTable'
@@ -14,6 +15,7 @@ function App() {
         <LeagueNav leagues={leagues} active={activeLeague} onSelect={setActiveLeague} />
         <StandingsTable key={activeLeague} leagueId={activeLeague} />
       </div>
+      <Footer />
     </div>
   )
 }

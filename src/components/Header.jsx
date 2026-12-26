@@ -6,7 +6,7 @@ function Header() {
         <span aria-hidden="true">⚽</span>
         <span>Fútbol</span>
       </div>
-      <div className="flex items-center justify-between overflow-hidden p-standings-16">
+      <div className="mx-auto flex max-w-[64.5rem] items-center justify-between overflow-hidden px-standings-16 py-standings-16 md:px-standings-28 lg:px-standings-16">
         <div>
           <h1 className="text-standings-display-xl-black">Clasificación</h1>
           <p className="text-standings-heading-sm-bold">Temporada 2026/27</p>
