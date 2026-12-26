@@ -85,7 +85,7 @@ Todos los espaciados, gaps y radios de componentes y pantallas están enlazados 
 
 ## Componentes
 
-Cada componente sigue la misma plantilla: descripción, anatomía, propiedades, medidas y espaciado, color y tipografía, comportamiento y notas. Se omiten los apartados que no aplican. Las medidas «1000 px de referencia» son el ancho del componente; en las pantallas se usa FILL.
+Cada componente sigue la misma plantilla: descripción, anatomía, propiedades, medidas y espaciado, alineación, color y tipografía, comportamiento y notas. Se omiten los apartados que no aplican. Las medidas «1000 px de referencia» son el ancho del componente; en las pantallas se usa FILL.
 
 ---
 
@@ -95,7 +95,11 @@ Cabecera de la página con barra de deporte, título, temporada y logo oficial.
 
 **Anatomía:** barra superior (icono y texto) y contenido (título y temporada a la izquierda, logo a la derecha).
 
-**Propiedades:** ninguna documentada.
+**Propiedades**
+
+| Propiedad | Valores |
+| --- | --- |
+| `device` | desktop, tablet, mobile |
 
 **Medidas y espaciado**
 
@@ -104,9 +108,11 @@ Cabecera de la página con barra de deporte, título, temporada y logo oficial.
 | Raíz | Alto 123 px en hug (27 de barra + 96 de contenido). Radio 0 | — |
 | Barra superior | Gap 4, padding vertical 4 | `space/4` |
 | Icono de la barra | 16 × 16, SVG | — |
-| Contenido | Padding 16 en ambos ejes, space between, recorte activado | `space/16` |
+| Contenido | Fill con ancho máximo 1032 px (1000 + 16 + 16), centrado. Padding vertical 16; lateral 16 en desktop y mobile, 28 en tablet. Space between, recorte activado | `space/16`, `space/28` |
 | Logo | 64 × 64, radio 999, padding 8 | `radius/999`, `space/8` |
 | Artwork del logo | 40 × 42, SVG oficial | — |
+
+**Alineación:** el icono y el texto de la barra superior van centrados en horizontal y en vertical. En el contenido, el título y la temporada van a la izquierda y el logo a la derecha, centrados entre sí en vertical. El artwork va centrado dentro del logo. El título y el logo coinciden con los bordes izquierdo y derecho de la tabla en las tres pantallas.
 
 **Color y tipografía**
 
@@ -135,6 +141,8 @@ Pie de página con el copyright.
 | Elemento | Valor | Token |
 | --- | --- | --- |
 | Raíz | Alto 31 px en hug, padding vertical 8. Ancho 1000 px de referencia | `space/8` |
+
+**Alineación:** el texto ocupa todo el ancho del pie y va centrado en horizontal, igual en escritorio, tablet y móvil. No hay padding lateral.
 
 **Color y tipografía**
 
@@ -170,6 +178,8 @@ Pestaña para elegir una liga. La propiedad state es activa o inactiva, y intera
 | Gap | 0 | `space/0` |
 | Radio | 999 | `radius/999` |
 
+**Alineación:** el texto va centrado en vertical. En horizontal no necesita alineación: la pestaña se ajusta al texto y el padding es igual a los dos lados.
+
 **Color y tipografía**
 
 | Estado | Fondo | Texto |
@@ -204,6 +214,8 @@ Fila de pestañas para cambiar de liga.
 | Gap | 8 | `space/8` |
 | Padding | 0 | `space/0` |
 
+**Alineación:** las pestañas empiezan a la izquierda y van centradas entre sí en vertical. Si sobra ancho, el hueco queda a la derecha.
+
 **Color y tipografía:** los de league-tab.
 
 **Comportamiento:** en escritorio y tablet caben las cuatro pestañas. En móvil la fila hace scroll horizontal y Serie A queda parcialmente oculta como pista. El scroll se implementa en código; en Figma no hay prototipo.
@@ -232,6 +244,8 @@ Cabecera de la tabla de clasificación con posición, equipo, PJ, G, E, P, DG y 
 | Gap entre bloques | 16 | 12 | `space/16`, `space/12` |
 | Gap de statistics | 48 | 24 | `space/48`, `space/24` |
 | Gap de match-statistics | 32 | 4 | `space/32`, `space/4` |
+
+**Alineación:** todo va centrado en vertical. # y Equipo van a la izquierda; PJ, G, E, P y DG, a la derecha de su columna; Pts, centrado. Equipo ocupa el ancho libre y deja las estadísticas pegadas al padding derecho. Anchos fijos de columna, iguales en las tres variantes: # 24 px; PJ, G, E y P 32 px; DG 40 px; Pts 28 px. Entre # y Equipo hay un gap de 8 (`space/8`), así que «Equipo» queda alineado con el escudo de las filas, no con el nombre.
 
 **Color y tipografía**
 
@@ -270,6 +284,8 @@ Fila de la tabla de clasificación con posición, equipo, PJ, G, E, P, DG y punt
 | Escudo | 22 × 26 px, imagen en modo Crop | Igual | — |
 | Círculo de puntos | 28 × 28 px, radio 999 | Igual | — |
 
+**Alineación:** todo va centrado en vertical. La barra de zona va pegada al borde izquierdo. La posición, el escudo y el equipo van a la izquierda, con un gap de 8 entre ellos (`space/8`); PJ, G, E, P y DG, a la derecha de su columna. Los anchos de columna son los de la cabecera (24, 32, 40 y 28 px), para que los datos queden debajo de su título. Los puntos van centrados en su círculo, en horizontal y en vertical.
+
 **Color y tipografía**
 
 | Elemento | Color | Estilo de texto |
@@ -306,6 +322,8 @@ Leyenda de las zonas de la tabla: Champions League, Europa League, Conference Le
 | Elemento | Hug, 15 px de alto, gap 8 entre cuadrado y texto | `space/8` |
 | Cuadrado | 10 × 10 | — |
 
+**Alineación:** los elementos empiezan a la izquierda y, si no caben, pasan a la línea siguiente, también desde la izquierda. En cada elemento, el cuadrado y el texto van centrados entre sí en vertical.
+
 **Color y tipografía**
 
 | Elemento | Color | Estilo de texto |
@@ -337,6 +355,8 @@ Tabla de clasificación con cabecera, 20 filas de muestra y leyenda. La propieda
 | Raíz | Auto layout vertical, gap 0, padding 0, recorte activado. Ancho 1000 px de referencia | — |
 | Alto | Hug: 1039 px (40 + 20 × 48 + 39) | — |
 | Radio | 0 en la raíz; las esquinas las ponen la cabecera (arriba) y la leyenda (abajo) | `radius/8` |
+
+**Alineación:** la cabecera, las filas y la leyenda ocupan todo el ancho de la tabla. Las columnas de la cabecera y de las filas coinciden porque comparten anchos, gaps y padding.
 
 **Color y tipografía:** los de sus componentes. Filas impares (1, 3, 5…) con is-highlighted activado a mano. Los equipos sin zona usan `color/zone/none`, que se ve negro, y es lo esperado.
 
