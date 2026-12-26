@@ -9,12 +9,12 @@ function App() {
   const [activeLeague, setActiveLeague] = useState('eng.1')
 
   return (
-    <div>
+    <div className="flex flex-col gap-standings-36 bg-standings-background-page lg:gap-standings-48">
       <Header />
-      <div className="p-6">
+      <main className="mx-auto flex w-full max-w-[64.5rem] flex-col gap-standings-24 px-standings-16 md:px-standings-28 lg:px-standings-16">
         <LeagueNav leagues={leagues} active={activeLeague} onSelect={setActiveLeague} />
         <StandingsTable key={activeLeague} leagueId={activeLeague} />
-      </div>
+      </main>
       <Footer />
     </div>
   )

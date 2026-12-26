@@ -35,7 +35,7 @@ function StandingsTable({ leagueId }) {
 
   return (
     <div>
-      <table className="mt-4 w-full border-collapse">
+      <table className="w-full border-collapse">
         <thead>
           <tr className="text-left text-standings-label-xs-semibold text-standings-text-secondary">
             <th className="p-2">#</th>
