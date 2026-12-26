@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import StandingsTableHeader from './StandingsTableHeader'
 import TeamSchedule from './TeamSchedule'
 import { useStandings } from '../hooks/useStandings'
 import { zoneStyles } from '../data/zones'
@@ -36,18 +37,7 @@ function StandingsTable({ leagueId }) {
   return (
     <div>
       <table className="w-full border-collapse">
-        <thead>
-          <tr className="text-left text-standings-label-xs-semibold text-standings-text-secondary">
-            <th className="p-2">#</th>
-            <th className="p-2">Equipo</th>
-            <th className="p-2 text-center">PJ</th>
-            <th className="p-2 text-center">G</th>
-            <th className="p-2 text-center">E</th>
-            <th className="p-2 text-center">P</th>
-            <th className="p-2 text-center">GD</th>
-            <th className="p-2 text-right">Pts</th>
-          </tr>
-        </thead>
+        <StandingsTableHeader />
         <tbody>
         {standings.map((team) => (
           <Fragment key={team.teamId}>
