@@ -245,7 +245,7 @@ Cabecera de la tabla de clasificación con posición, equipo, PJ, G, E, P, DG y 
 | Gap de statistics | 48 | 24 | `space/48`, `space/24` |
 | Gap de match-statistics | 32 | 4 | `space/32`, `space/4` |
 
-**Alineación:** todo va centrado en vertical. # y Equipo van a la izquierda; PJ, G, E, P y DG, a la derecha de su columna; Pts, centrado. Equipo ocupa el ancho libre y deja las estadísticas pegadas al padding derecho. Anchos fijos de columna, iguales en las tres variantes: # 24 px; PJ, G, E y P 32 px; DG 40 px; Pts 28 px. Entre # y Equipo hay un gap de 8 (`space/8`), así que «Equipo» queda alineado con el escudo de las filas, no con el nombre.
+**Alineación:** todo va centrado en vertical. # y Equipo van a la izquierda; PJ, G, E, P y DG, a la derecha de su columna; Pts, centrado. Equipo ocupa el ancho libre y deja las estadísticas pegadas al padding derecho. Anchos fijos de columna, iguales en las tres variantes: # 24 px; PJ, G, E y P 32 px; DG 40 px; Pts 28 px. Entre # y Equipo hay un gap de 8 (`space/8`), así que «Equipo» queda alineado con el escudo de las filas, no con el nombre. El gap entre bloques (`space/16` en desktop y tablet, `space/12` en mobile) separa zone-spacer, el bloque de # y Equipo, y statistics. Por eso # empieza a 22 px del borde izquierdo en desktop y tablet (6 + 16) y a 18 px en mobile (6 + 12).
 
 **Color y tipografía**
 
@@ -284,7 +284,7 @@ Fila de la tabla de clasificación con posición, equipo, PJ, G, E, P, DG y punt
 | Escudo | 22 × 26 px, imagen en modo Crop | Igual | — |
 | Círculo de puntos | 28 × 28 px, radio 999 | Igual | — |
 
-**Alineación:** todo va centrado en vertical. La barra de zona va pegada al borde izquierdo. La posición, el escudo y el equipo van a la izquierda, con un gap de 8 entre ellos (`space/8`); PJ, G, E, P y DG, a la derecha de su columna. Los anchos de columna son los de la cabecera (24, 32, 40 y 28 px), para que los datos queden debajo de su título. Los puntos van centrados en su círculo, en horizontal y en vertical.
+**Alineación:** todo va centrado en vertical. La barra de zona va pegada al borde izquierdo. La posición, el escudo y el equipo van a la izquierda, con un gap de 8 entre ellos (`space/8`); PJ, G, E, P y DG, a la derecha de su columna. Los anchos de columna son los de la cabecera (24, 32, 40 y 28 px), para que los datos queden debajo de su título. Los puntos van centrados en su círculo, en horizontal y en vertical. El gap raíz (`space/16` en desktop y tablet, `space/12` en mobile) separa la barra de zona, el bloque de posición, escudo y equipo, y statistics. Por eso la posición empieza a 22 px del borde izquierdo en desktop y tablet (6 + 16) y a 18 px en mobile (6 + 12), igual que el # de la cabecera.
 
 **Color y tipografía**
 
