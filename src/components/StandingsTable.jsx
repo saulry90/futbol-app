@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react'
 import StandingsTableHeader from './StandingsTableHeader'
+import StandingsTeamRow from './StandingsTeamRow'
 import TeamSchedule from './TeamSchedule'
 import { useStandings } from '../hooks/useStandings'
 import { zoneStyles } from '../data/zones'
@@ -39,37 +40,17 @@ function StandingsTable({ leagueId }) {
       <table className="w-full border-collapse">
         <StandingsTableHeader />
         <tbody>
-        {standings.map((team) => (
+        {standings.map((team, index) => (
           <Fragment key={team.teamId}>
-            <tr
-              onClick={() => {
+            <StandingsTeamRow
+              team={team}
+              zoneColor={getZone(team).color}
+              isHighlighted={index % 2 === 0}
+              isExpanded={selectedTeam?.teamId === team.teamId}
+              onToggle={() => {
                 setSelectedTeam((prev) => (prev?.teamId === team.teamId ? null : team))
               }}
-              className="border-t border-slate-200 cursor-pointer hover:bg-slate-50"
-            >
-              <td
-                className="p-2"
-                style={{ borderLeftWidth: 4, borderLeftColor: getZone(team).color }}
-              >
-                {team.position}
-              </td>
-              <td className="p-2">
-                <button
-                  type="button"
-                  aria-expanded={selectedTeam?.teamId === team.teamId}
-                  className="text-left cursor-pointer"
-                >
-                  <img src={team.logo} alt="" className="mr-2 inline h-5 w-5" />
-                  {team.name}
-                </button>
-              </td>
-              <td className="p-2 text-center">{team.gamesPlayed}</td>
-              <td className="p-2 text-center">{team.wins}</td>
-              <td className="p-2 text-center">{team.ties}</td>
-              <td className="p-2 text-center">{team.losses}</td>
-              <td className="p-2 text-center">{team.goalDifference}</td>
-              <td className="p-2 text-right font-bold">{team.points}</td>
-            </tr>
+            />
 
             {selectedTeam?.teamId === team.teamId && (
               <tr>
