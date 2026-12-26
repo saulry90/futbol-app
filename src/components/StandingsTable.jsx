@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import StandingsLegend from './StandingsLegend'
 import StandingsTableHeader from './StandingsTableHeader'
 import StandingsTeamRow from './StandingsTeamRow'
 import TeamSchedule from './TeamSchedule'
@@ -71,18 +72,7 @@ function StandingsTable({ leagueId }) {
         </tbody>
       </table>
       {zones.size > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
-          {[...zones].map(([name, color]) => (
-            <li key={name} className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="h-3 w-3 rounded-sm"
-                style={{ backgroundColor: color }}
-              />
-              {name}
-            </li>
-          ))}
-        </ul>
+        <StandingsLegend zones={[...zones].map(([label, color]) => ({ label, color }))} />
       )}
     </div>
   )
