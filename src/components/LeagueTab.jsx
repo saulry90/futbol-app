@@ -1,6 +1,6 @@
 function LeagueTab({ label, active = false, onClick }) {
   const base =
-    'cursor-pointer text-standings-body-sm-semibold rounded-standings-999 px-standings-16 py-standings-8 outline-standings-action-focus focus-visible:outline-2'
+    'shrink-0 cursor-pointer text-standings-body-sm-semibold rounded-standings-999 px-standings-16 py-standings-8 outline-standings-action-focus focus-visible:outline-2'
   const state = active
     ? 'bg-standings-action-selected text-standings-text-inverse'
     : 'text-standings-text-secondary hover:bg-standings-surface-subtle hover:text-standings-text-primary'

@@ -2,7 +2,10 @@ import LeagueTab from './LeagueTab'
 
 function LeagueNav({ leagues, active, onSelect }) {
   return (
-    <nav className="flex gap-2">
+    <nav
+      aria-label="Ligas"
+      className="-m-0.5 flex gap-standings-8 overflow-x-auto p-0.5"
+    >
       {leagues.map((league) => (
         <LeagueTab
           key={league.id}
