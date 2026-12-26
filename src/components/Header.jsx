@@ -2,7 +2,7 @@ function Header() {
   return (
     <header className="bg-standings-surface-inverse text-standings-text-inverse">
       <div className="bg-standings-brand-sports text-standings-heading-sm-bold flex items-center justify-center gap-standings-4 py-standings-4">
-        {/* Icono provisional: sustituir por el SVG de 16 × 16 del diseño */}
+        {/* TODO: sustituir por el SVG del icono */}
         <span aria-hidden="true">⚽</span>
         <span>Fútbol</span>
       </div>
@@ -11,7 +11,7 @@ function Header() {
           <h1 className="text-standings-display-xl-black">Clasificación</h1>
           <p className="text-standings-heading-sm-bold">Temporada 2026/27</p>
         </div>
-        {/* Logo provisional: sustituir por el SVG oficial de la liga */}
+        {/* TODO: sustituir por el SVG oficial de la liga */}
         <div
           role="img"
           aria-label="Logo de LaLiga"

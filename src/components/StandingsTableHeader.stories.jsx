@@ -1,7 +1,7 @@
 import preview from '../../.storybook/preview'
 import StandingsTableHeader from './StandingsTableHeader'
 
-// Un <thead> solo no es HTML válido: el decorador lo envuelve en una <table>
+// Un <thead> solo no es HTML válido
 const meta = preview.meta({
   title: 'Componentes/StandingsTableHeader',
   component: StandingsTableHeader,
