@@ -209,7 +209,7 @@ Texto con `body-sm/semibold` (14 px) en todos los estados.
 
 Fila de pestañas para cambiar de liga.
 
-**Anatomía:** cuatro instancias de league-tab llamadas league-tabs\_\_tab: La Liga (activa), Premier League, Bundesliga y Serie A (inactivas), cada una con su texto en label.
+**Anatomía:** una instancia de league-tab por liga, llamadas league-tabs\_\_tab, cada una con su texto en label. Ahora son cinco, en este orden: La Liga (activa al abrir la app), Premier League, Bundesliga, Serie A y Ligue 1. En código, la lista y el orden salen de `src/data/leagues.js`.
 
 **Propiedades:** ninguna documentada.
 
@@ -225,7 +225,7 @@ Fila de pestañas para cambiar de liga.
 
 **Color y tipografía:** los de league-tab.
 
-**Comportamiento:** en escritorio y tablet caben las cuatro pestañas. En móvil la fila hace scroll horizontal y Serie A queda parcialmente oculta como pista. El scroll se implementa en código; en Figma no hay prototipo.
+**Comportamiento:** en escritorio y tablet caben las cinco pestañas. En móvil la fila hace scroll horizontal: Serie A queda parcialmente oculta como pista y Ligue 1, fuera de la vista. Al añadir o quitar una liga, hay que volver a comprobarlo. El scroll se implementa en código; en Figma no hay prototipo.
 
 ---
 
@@ -385,7 +385,7 @@ page-main contiene league-tabs y standings-table (que incluye la leyenda). Ancho
 
 En móvil, la leyenda ocupa dos líneas y la tabla mide 1066 px de alto en lugar de 1039. Hug lo absorbe.
 
-Pestañas en móvil: Serie A queda fuera del ancho visible, como pista de desplazamiento. No hay prototipo de scroll en Figma por ahora; en el código serán desplazables en horizontal.
+Pestañas en móvil: Serie A queda cortada, como pista de desplazamiento, y Ligue 1 queda fuera del ancho visible. No hay prototipo de scroll en Figma por ahora; en el código serán desplazables en horizontal.
 
 ---
 
@@ -426,6 +426,7 @@ Una fila por cambio, con la más reciente arriba. Se anota lo que cambia en el d
 
 | Fecha | Qué cambió | Por qué |
 | --- | --- | --- |
+| 27 dic 2026 | `league-tabs`: se añade Ligue 1 como quinta pestaña. En código, las pestañas siguen el orden de esta ficha y la app se abre en La Liga. | La app ya tenía cinco ligas y aquí constaban cuatro; además, el orden no coincidía. |
 | 27 dic 2026 | `page-header`: el logo cambia con la liga activa y ocupa un área de 48 × 48. Imágenes de ESPN, salvo las de Serie A y Ligue 1. | En código el logo siempre decía «LALIGA», aunque la liga activa fuera otra. |
 | 27 dic 2026 | `page-header`: el icono de la barra es el SVG de Figma (`page-header__sports-icon`), también en código. | El código usaba un emoji provisional (⚽), que cambia de aspecto según el sistema. |
 | 27 dic 2026 | Reglas de cambio y registro. Este archivo pasa a ser la única versión que se edita. | Había varias copias que actualizar a mano y podían desfasarse. |

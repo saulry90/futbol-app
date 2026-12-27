@@ -6,7 +6,7 @@ import StandingsTable from './components/StandingsTable'
 import { leagues } from './data/leagues'
 
 function App() {
-  const [activeLeague, setActiveLeague] = useState('eng.1')
+  const [activeLeague, setActiveLeague] = useState(leagues[0].id)
   const league = leagues.find(({ id }) => id === activeLeague)
 
   return (

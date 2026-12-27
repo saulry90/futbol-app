@@ -2,7 +2,7 @@ import preview from '../../.storybook/preview'
 import Header from './Header'
 import { leagues } from '../data/leagues'
 
-const [premierLeague, laLiga, serieA, bundesliga, ligue1] = leagues
+const [laLiga, premierLeague, bundesliga, serieA, ligue1] = leagues
 
 const meta = preview.meta({
   title: 'Componentes/Header',
