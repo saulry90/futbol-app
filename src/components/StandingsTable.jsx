@@ -37,7 +37,7 @@ function StandingsTable({ leagueId }) {
   })
 
   return (
-    <div>
+    <div className="overflow-hidden">
       <table className="w-full border-collapse">
         <StandingsTableHeader />
         <tbody>
