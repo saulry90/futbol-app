@@ -27,6 +27,8 @@ En la terminal donde corre `npm run dev`, presiona `Ctrl + C`.
 - `npm run lint`: revisa el código con oxlint
 - `npm test`: ejecuta los tests (`node --test`)
 
+En cada PR, GitHub ejecuta automáticamente `lint`, los tests y el build (`.github/workflows/ci.yml`).
+
 ## Estructura del proyecto
 
 ```
