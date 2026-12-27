@@ -16,14 +16,3 @@ const meta = preview.meta({
 })
 
 export const PorDefecto = meta.story()
-
-// Con poco ancho, los elementos pasan a la línea siguiente
-export const Estrecha = meta.story({
-  decorators: [
-    (Story) => (
-      <div className="w-72">
-        <Story />
-      </div>
-    ),
-  ],
-})
