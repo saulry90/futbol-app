@@ -5,8 +5,7 @@
    Excluimos docs/ para que los ejemplos de la documentación no generen CSS. */
 @source not "../docs";
 
-/* Tokens del design system de Figma (colección "primitives").
-   Son la paleta base: más adelante los tokens semánticos apuntarán a ellos. */
+/* Tokens del design system (ver docs/design-system.md). Primero, la paleta base. */
 @theme {
   --color-standings-white: #ffffff;
   --color-standings-black: #000000;
@@ -19,8 +18,7 @@
   --color-standings-red-600: #dc2626;
   --color-standings-red-700: #cd0000;
 
-  /* Tokens semánticos (colección "standings"): dicen para qué sirve cada color
-     y apuntan a un primitivo, igual que las variables enlazadas de Figma. */
+  /* Tokens semánticos: cada uno apunta a un primitivo. */
   --color-standings-background-page: var(--color-standings-white);
   --color-standings-text-primary: var(--color-standings-neutral-900);
   --color-standings-text-secondary: var(--color-standings-neutral-500);
@@ -38,9 +36,8 @@
   --color-standings-action-selected: var(--color-standings-neutral-900);
   --color-standings-action-focus: var(--color-standings-red-700);
 
-  /* Espaciado (colección "standings"): solo los valores en uso.
-     Figma lo da en px; aquí va en rem (1rem = 16px) para respetar el tamaño
-     de letra del navegador, como hace la escala por defecto de Tailwind. */
+  /* Espaciado: solo los valores en uso. En rem (1rem = 16px) para respetar
+     el tamaño de letra del navegador. */
   --spacing-standings-0: 0;
   --spacing-standings-4: 0.25rem;
   --spacing-standings-8: 0.5rem;
@@ -52,17 +49,14 @@
   --spacing-standings-36: 2.25rem;
   --spacing-standings-48: 3rem;
 
-  /* Radios (colección "standings"): solo los valores en uso. */
   --radius-standings-0: 0;
   --radius-standings-8: 0.5rem;
   --radius-standings-999: 999px;
 
-  /* Tipografía: Inter (variable) con la fuente del sistema como respaldo. */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Estilos de texto (prefijo "standings/type/" en Figma). Cada token reúne
-     tamaño, peso e interlineado, y genera una sola clase por estilo.
-     El interlineado "normal" equivale al "automático" de Figma. */
+  /* Estilos de texto: cada token reúne tamaño, peso e interlineado y genera
+     una sola clase. line-height "normal" equivale al "automático" de Figma. */
   --text-standings-display-xl-black: 2.25rem;
   --text-standings-display-xl-black--font-weight: 900;
   --text-standings-display-xl-black--line-height: normal;

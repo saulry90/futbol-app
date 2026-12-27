@@ -1,4 +1,7 @@
 import { Fragment, useState } from 'react'
+import StandingsLegend from './StandingsLegend'
+import StandingsTableHeader from './StandingsTableHeader'
+import StandingsTeamRow from './StandingsTeamRow'
 import TeamSchedule from './TeamSchedule'
 import { useStandings } from '../hooks/useStandings'
 import { zoneStyles } from '../data/zones'
@@ -34,52 +37,21 @@ function StandingsTable({ leagueId }) {
   })
 
   return (
-    <div>
-      <table className="mt-4 w-full border-collapse">
-        <thead>
-          <tr className="text-left text-standings-label-xs-semibold text-standings-text-secondary">
-            <th className="p-2">#</th>
-            <th className="p-2">Equipo</th>
-            <th className="p-2 text-center">PJ</th>
-            <th className="p-2 text-center">G</th>
-            <th className="p-2 text-center">E</th>
-            <th className="p-2 text-center">P</th>
-            <th className="p-2 text-center">GD</th>
-            <th className="p-2 text-right">Pts</th>
-          </tr>
-        </thead>
+    <div className="overflow-hidden">
+      <table className="w-full border-collapse">
+        <StandingsTableHeader />
         <tbody>
-        {standings.map((team) => (
+        {standings.map((team, index) => (
           <Fragment key={team.teamId}>
-            <tr
-              onClick={() => {
+            <StandingsTeamRow
+              team={team}
+              zoneColor={getZone(team).color}
+              isHighlighted={index % 2 === 0}
+              isExpanded={selectedTeam?.teamId === team.teamId}
+              onToggle={() => {
                 setSelectedTeam((prev) => (prev?.teamId === team.teamId ? null : team))
               }}
-              className="border-t border-slate-200 cursor-pointer hover:bg-slate-50"
-            >
-              <td
-                className="p-2"
-                style={{ borderLeftWidth: 4, borderLeftColor: getZone(team).color }}
-              >
-                {team.position}
-              </td>
-              <td className="p-2">
-                <button
-                  type="button"
-                  aria-expanded={selectedTeam?.teamId === team.teamId}
-                  className="text-left cursor-pointer"
-                >
-                  <img src={team.logo} alt="" className="mr-2 inline h-5 w-5" />
-                  {team.name}
-                </button>
-              </td>
-              <td className="p-2 text-center">{team.gamesPlayed}</td>
-              <td className="p-2 text-center">{team.wins}</td>
-              <td className="p-2 text-center">{team.ties}</td>
-              <td className="p-2 text-center">{team.losses}</td>
-              <td className="p-2 text-center">{team.goalDifference}</td>
-              <td className="p-2 text-right font-bold">{team.points}</td>
-            </tr>
+            />
 
             {selectedTeam?.teamId === team.teamId && (
               <tr>
@@ -100,18 +72,7 @@ function StandingsTable({ leagueId }) {
         </tbody>
       </table>
       {zones.size > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
-          {[...zones].map(([name, color]) => (
-            <li key={name} className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="h-3 w-3 rounded-sm"
-                style={{ backgroundColor: color }}
-              />
-              {name}
-            </li>
-          ))}
-        </ul>
+        <StandingsLegend zones={[...zones].map(([label, color]) => ({ label, color }))} />
       )}
     </div>
   )
