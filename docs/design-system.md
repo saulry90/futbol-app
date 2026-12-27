@@ -131,7 +131,7 @@ Cabecera de la página con barra de deporte, título, temporada y logo de la lig
 
 **Comportamiento:** el logo cambia con la liga activa. En Figma se queda el de LALIGA como dato de muestra, igual que los escudos.
 
-**Notas:** los logos se definen en `src/data/leagues.js`. Son los PNG de ESPN, salvo el de Ligue 1, que es un archivo propio (`public/logos/ligue-1.png`) porque el de ESPN no es el actual.
+**Notas:** los logos se definen en `src/data/leagues.js`. Son los PNG de ESPN, salvo los de Serie A y Ligue 1, que son archivos propios (`public/logos/`) porque los de ESPN no son los actuales.
 
 ---
 
@@ -426,7 +426,7 @@ Una fila por cambio, con la más reciente arriba. Se anota lo que cambia en el d
 
 | Fecha | Qué cambió | Por qué |
 | --- | --- | --- |
-| 27 dic 2026 | `page-header`: el logo cambia con la liga activa y ocupa un área de 48 × 48. Imágenes de ESPN, salvo la de Ligue 1. | En código el logo siempre decía «LALIGA», aunque la liga activa fuera otra. |
+| 27 dic 2026 | `page-header`: el logo cambia con la liga activa y ocupa un área de 48 × 48. Imágenes de ESPN, salvo las de Serie A y Ligue 1. | En código el logo siempre decía «LALIGA», aunque la liga activa fuera otra. |
 | 27 dic 2026 | `page-header`: el icono de la barra es el SVG de Figma (`page-header__sports-icon`), también en código. | El código usaba un emoji provisional (⚽), que cambia de aspecto según el sistema. |
 | 27 dic 2026 | Reglas de cambio y registro. Este archivo pasa a ser la única versión que se edita. | Había varias copias que actualizar a mano y podían desfasarse. |
 | 27 dic 2026 | `standings-table-header` y `standings-team-row`: documentado el gap entre la barra de zona y el #. | Faltaba en las fichas y hacía falta para el código. |
