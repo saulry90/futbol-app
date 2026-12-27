@@ -2,8 +2,7 @@ function Header() {
   return (
     <header className="bg-standings-surface-inverse text-standings-text-inverse">
       <div className="bg-standings-brand-sports text-standings-heading-sm-bold flex items-center justify-center gap-standings-4 py-standings-4">
-        {/* TODO: sustituir por el SVG del icono */}
-        <span aria-hidden="true">⚽</span>
+        <img src="/icons/football.svg" alt="" className="size-4" />
         <span>Fútbol</span>
       </div>
       <div className="mx-auto flex max-w-[64.5rem] items-center justify-between overflow-hidden px-standings-16 py-standings-16 md:px-standings-28 lg:px-standings-16">
