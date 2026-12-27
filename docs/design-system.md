@@ -2,6 +2,8 @@
 
 20 dic 2026 · @saulry
 
+Este archivo es la única versión que se edita. Antes de cambiar algo, lee [Reglas de cambio](#reglas-de-cambio); lo que ha cambiado y por qué está en el [Registro de cambios](#registro-de-cambios).
+
 ## Fundamentos
 
 La colección `standings` tiene 38 variables: 16 colores que apuntan a los 10 de la colección primitives, 17 valores de espaciado y 5 radios. Todos están enlazados a variables. Tiene un solo modo (light), que es lo que permite el plan Starter.
@@ -379,3 +381,48 @@ page-main contiene league-tabs y standings-table (que incluye la leyenda). Ancho
 En móvil, la leyenda ocupa dos líneas y la tabla mide 1066 px de alto en lugar de 1039. Hug lo absorbe.
 
 Pestañas en móvil: Serie A queda fuera del ancho visible, como pista de desplazamiento. No hay prototipo de scroll en Figma por ahora; en el código serán desplazables en horizontal.
+
+---
+
+## Reglas de cambio
+
+### Qué manda
+
+Figma es donde se diseña y este archivo es donde queda escrito lo decidido. Si el código o Figma no coinciden con él, hay que averiguar cuál está bien y corregir el otro, en lugar de dejar los dos distintos.
+
+| Dónde | Para qué sirve | ¿Se edita? |
+| --- | --- | --- |
+| Figma, archivo «proyectos-new» | Diseñar componentes, variables y pantallas | Sí, siempre lo primero |
+| `docs/design-system.md` en GitHub | Documentación oficial | Sí, en una rama y con una PR |
+| `src/index.css` y `src/components/` | Tokens y componentes en código | Sí, siguiendo este archivo |
+| Página web de la documentación y copia en los archivos del proyecto de Claude | Copias de consulta, que pueden estar desfasadas | No |
+
+### Orden de un cambio
+
+1. **Figma:** haz el cambio en el componente o en la variable, no en una pantalla suelta.
+2. **Documentación:** en una rama nueva creada desde `master`, actualiza la ficha o la tabla de tokens y añade una fila al registro.
+3. **Código:** cambia el token en `src/index.css` o el componente en `src/components/`.
+4. **Storybook:** actualiza la story si hace falta y compárala con Figma en escritorio, tablet y móvil.
+5. **PR:** la documentación, el código y la story van en la misma PR. Revísala y fusiónala.
+
+Si un paso no aplica, se salta. Por ejemplo, una corrección de texto en este archivo solo necesita los pasos 2 y 5.
+
+### Normas
+
+- Un cambio, una rama y una PR.
+- No se inventan medidas ni tokens. Si algo no está comprobado en Figma, se escribe «por confirmar».
+- En el código se usan los tokens, no valores sueltos. Si falta uno, primero se crea en Figma y se documenta aquí.
+- Antes de renombrar o borrar un token, se busca dónde se usa y se cambia todo en la misma PR.
+- Un componente nuevo entra con su ficha, siguiendo la plantilla de [Componentes](#componentes), y con su story.
+
+## Registro de cambios
+
+Una fila por cambio, con la más reciente arriba. Se anota lo que cambia en el diseño, en los tokens o en estas reglas, no las erratas.
+
+| Fecha | Qué cambió | Por qué |
+| --- | --- | --- |
+| 27 dic 2026 | Reglas de cambio y registro. Este archivo pasa a ser la única versión que se edita. | Había varias copias que actualizar a mano y podían desfasarse. |
+| 27 dic 2026 | `standings-table-header` y `standings-team-row`: documentado el gap entre la barra de zona y el #. | Faltaba en las fichas y hacía falta para el código. |
+| 26 dic 2026 | `page-header`: propiedad `device`, ancho máximo de 1032 px y padding lateral de 16, 28 y 16. | Alinear el título y el logo con los bordes de la tabla. |
+| 26 dic 2026 | Apartado «Alineación» en los 8 componentes. | Las fichas no decían cómo se alinea cada elemento. |
+| 22 dic 2026 | Primera versión en GitHub, junto con los tokens en `src/index.css`. | Llevar el design system de Figma al código. |
