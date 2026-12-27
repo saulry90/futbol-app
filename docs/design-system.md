@@ -10,7 +10,7 @@ La colección `standings` tiene 38 variables: 16 colores que apuntan a los 10 de
 
 ### Color
 
-Sin token de color: el logo de la liga, que es un SVG oficial con sus propios colores, y el icono de la barra de deporte, que es un SVG en blanco y negro.
+Sin token de color: el logo de la liga, que es una imagen con sus propios colores, y el icono de la barra de deporte, que es un SVG en blanco y negro.
 
 La columna «Descripción en Figma» se copia tal cual en el campo Description de cada variable. La code syntax de cada token es su nombre como variable CSS de Tailwind v4: el espacio de nombres que Tailwind espera (`--color-`, `--spacing-`, `--radius-`, `--text-`), el prefijo `standings` y el nombre del token con guiones en lugar de barras: `color/zone/relegation` → `var(--color-standings-zone-relegation)`. Así Tailwind genera la clase `bg-standings-zone-relegation`. Las variables están declaradas en `@theme` de `src/index.css`.
 
@@ -93,7 +93,7 @@ Cada componente sigue la misma plantilla: descripción, anatomía, propiedades, 
 
 ### page-header
 
-Cabecera de la página con barra de deporte, título, temporada y logo oficial.
+Cabecera de la página con barra de deporte, título, temporada y logo de la liga activa.
 
 **Anatomía:** barra superior (icono y texto) y contenido (título y temporada a la izquierda, logo a la derecha).
 
@@ -112,7 +112,7 @@ Cabecera de la página con barra de deporte, título, temporada y logo oficial.
 | Icono de la barra | 16 × 16, SVG. Capa `page-header__sports-icon`; en código, `public/icons/football.svg` | — |
 | Contenido | Fill con ancho máximo 1032 px (1000 + 16 + 16), centrado. Padding vertical 16; lateral 16 en desktop y mobile, 28 en tablet. Space between, recorte activado | `space/16`, `space/28` |
 | Logo | 64 × 64, radio 999, padding 8 | `radius/999`, `space/8` |
-| Artwork del logo | 40 × 42, SVG oficial | — |
+| Artwork del logo | Imagen de la liga, entera y sin deformar, en un área de 48 × 48 (64 menos 8 de padding por lado). En Figma, el dibujo de muestra de LALIGA mide 40 × 42 | — |
 
 **Alineación:** el icono y el texto de la barra superior van centrados en horizontal y en vertical. En el contenido, el título y la temporada van a la izquierda y el logo a la derecha, centrados entre sí en vertical. El artwork va centrado dentro del logo. El título y el logo coinciden con los bordes izquierdo y derecho de la tabla en las tres pantallas.
 
@@ -127,7 +127,11 @@ Cabecera de la página con barra de deporte, título, temporada y logo oficial.
 | Título | `color/text/inverse` | `display-xl/black` |
 | Temporada | `color/text/inverse` | `heading-sm/bold` |
 | Fondo del logo | `color/background/page` | — |
-| Artwork del logo | Sin token: SVG oficial con sus colores | — |
+| Artwork del logo | Sin token: imagen con sus propios colores | — |
+
+**Comportamiento:** el logo cambia con la liga activa. En Figma se queda el de LALIGA como dato de muestra, igual que los escudos.
+
+**Notas:** los logos se definen en `src/data/leagues.js`. Son los PNG de ESPN, salvo el de Ligue 1, que es un archivo propio (`public/logos/ligue-1.png`) porque el de ESPN no es el actual.
 
 ---
 
@@ -422,6 +426,7 @@ Una fila por cambio, con la más reciente arriba. Se anota lo que cambia en el d
 
 | Fecha | Qué cambió | Por qué |
 | --- | --- | --- |
+| 27 dic 2026 | `page-header`: el logo cambia con la liga activa y ocupa un área de 48 × 48. Imágenes de ESPN, salvo la de Ligue 1. | En código el logo siempre decía «LALIGA», aunque la liga activa fuera otra. |
 | 27 dic 2026 | `page-header`: el icono de la barra es el SVG de Figma (`page-header__sports-icon`), también en código. | El código usaba un emoji provisional (⚽), que cambia de aspecto según el sistema. |
 | 27 dic 2026 | Reglas de cambio y registro. Este archivo pasa a ser la única versión que se edita. | Había varias copias que actualizar a mano y podían desfasarse. |
 | 27 dic 2026 | `standings-table-header` y `standings-team-row`: documentado el gap entre la barra de zona y el #. | Faltaba en las fichas y hacía falta para el código. |
