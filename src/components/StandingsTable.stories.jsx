@@ -72,24 +72,22 @@ function scheduleResponse(url) {
   return { events }
 }
 
-// Sin red: sustituye fetch por datos de muestra y lo restaura al terminar
+// Sin red: sustituye fetch por la respuesta indicada y lo restaura al terminar
+const withFetch = (fakeFetch) => () => {
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = fakeFetch
+  return () => {
+    globalThis.fetch = originalFetch
+  }
+}
+
 const meta = preview.meta({
   title: 'Componentes/StandingsTable',
   component: StandingsTable,
   tags: ['autodocs'],
   args: { leagueId: 'esp.1' },
-  beforeEach: () => {
-    const originalFetch = globalThis.fetch
-    globalThis.fetch = async (url) => ({
-      ok: true,
-      status: 200,
-      json: async () =>
-        String(url).includes('/standings') ? standingsResponse : scheduleResponse(String(url)),
-    })
-    return () => {
-      globalThis.fetch = originalFetch
-    }
-  },
+  // Cada story sustituye fetch: en la página de documentación se pisarían, así que van aisladas
+  parameters: { docs: { story: { inline: false, height: '160px' } } },
   decorators: [
     (Story) => (
       <div className="mx-auto max-w-[62.5rem]">
@@ -99,4 +97,18 @@ const meta = preview.meta({
   ],
 })
 
-export const PorDefecto = meta.story()
+export const PorDefecto = meta.story({
+  parameters: { docs: { story: { height: '1100px' } } },
+  beforeEach: withFetch(async (url) => ({
+    ok: true,
+    status: 200,
+    json: async () =>
+      String(url).includes('/standings') ? standingsResponse : scheduleResponse(String(url)),
+  })),
+})
+
+export const Cargando = meta.story({ beforeEach: withFetch(() => new Promise(() => {})) })
+
+export const ConError = meta.story({
+  beforeEach: withFetch(async () => ({ ok: false, status: 500 })),
+})

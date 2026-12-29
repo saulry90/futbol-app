@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import MatchList from './MatchList'
-import PanelMessage from './PanelMessage'
+import StatusMessage from './StatusMessage'
 import TeamPanelTab from './TeamPanelTab'
 
 const tabs = [
@@ -58,7 +58,7 @@ function TeamPanel({ leagueId, teamId, ourTeamName, ourTeamLogo }) {
 
         <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${activeTab}`}>
           {activeTab === 'stats' ? (
-            <PanelMessage>Próximamente.</PanelMessage>
+            <StatusMessage>Próximamente.</StatusMessage>
           ) : (
             <MatchList
               key={activeTab}

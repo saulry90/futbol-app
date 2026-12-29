@@ -1,4 +1,4 @@
-function PanelMessage({ children }) {
+function StatusMessage({ children }) {
   return (
     <p className="py-standings-24 text-center text-standings-body-sm-regular text-standings-text-secondary">
       {children}
@@ -6,4 +6,4 @@ function PanelMessage({ children }) {
   )
 }
 
-export default PanelMessage
+export default StatusMessage

@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react'
 import StandingsLegend from './StandingsLegend'
 import StandingsTableHeader from './StandingsTableHeader'
 import StandingsTeamRow from './StandingsTeamRow'
+import StatusMessage from './StatusMessage'
 import TeamPanel from './TeamPanel'
 import { useStandings } from '../hooks/useStandings'
 import { zoneStyles } from '../data/zones'
@@ -21,11 +22,11 @@ function StandingsTable({ leagueId }) {
   const [selectedTeam, setSelectedTeam] = useState(null)
 
   if (status === 'loading') {
-    return <p>Cargando tabla...</p>
+    return <StatusMessage>Cargando tabla...</StatusMessage>
   }
 
   if (status === 'error') {
-    return <p>No se pudo cargar la tabla. Inténtalo más tarde.</p>
+    return <StatusMessage>No se pudo cargar la tabla. Inténtalo más tarde.</StatusMessage>
   }
 
   const zones = new Map()

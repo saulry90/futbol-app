@@ -372,6 +372,15 @@ Tabla de clasificación con cabecera, 20 filas de muestra y leyenda. La propieda
 
 **Comportamiento:** las tres variantes son iguales; cada una solo elige la variante de device de la cabecera y de las filas. En móvil la tabla mide 1066 px porque la leyenda ocupa dos líneas.
 
+Mientras no hay datos, un mensaje ocupa el lugar de toda la tabla, sin cabecera ni leyenda:
+
+| Cuándo | Mensaje |
+| --- | --- |
+| Mientras carga la tabla | «Cargando tabla...» |
+| Falla la carga | «No se pudo cargar la tabla. Inténtalo más tarde.» |
+
+**Notas:** los mensajes reutilizan el estilo del mensaje de [team-panel](#team-panel): `body-sm/regular`, `color/text/secondary`, centrado, ancho completo y padding `space/24` arriba y abajo. Van directamente sobre `color/background/page`. No tienen variante en Figma porque no añaden ningún estilo nuevo. En código, la tabla y el panel comparten el componente `StatusMessage`.
+
 ---
 
 ### result-badge
@@ -664,6 +673,7 @@ Una fila por cambio, con la más reciente arriba. Se anota lo que cambia en el d
 
 | Fecha | Qué cambió | Por qué |
 | --- | --- | --- |
+| 29 dic 2026 | `standings-table`: mensajes de carga y de error, con el mismo estilo que los de `team-panel`. | En código salían sin estilo y no estaban documentados. |
 | 29 dic 2026 | Panel del equipo: componentes `result-badge`, `team-panel-tab`, `match-row`, `show-more-button` y `team-panel`, colores `color/result/*` y tres pantallas con el panel abierto. | El panel existía en el código, pero no estaba diseñado ni documentado. |
 | 27 dic 2026 | `league-tabs`: se añade Ligue 1 como quinta pestaña. En código, las pestañas siguen el orden de esta ficha y la app se abre en La Liga. | La app ya tenía cinco ligas y aquí constaban cuatro; además, el orden no coincidía. |
 | 27 dic 2026 | `page-header`: el logo cambia con la liga activa y ocupa un área de 48 × 48. Imágenes de ESPN, salvo las de Serie A y Ligue 1. | En código el logo siempre decía «LALIGA», aunque la liga activa fuera otra. |
