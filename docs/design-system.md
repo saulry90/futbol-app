@@ -647,7 +647,7 @@ Figma es donde se diseña y este archivo es donde queda escrito lo decidido. Si 
 | Figma, archivo «proyectos-new» | Diseñar componentes, variables y pantallas | Sí, siempre lo primero |
 | `docs/design-system.md` en GitHub | Documentación oficial | Sí, en una rama y con una PR |
 | `src/index.css` y `src/components/` | Tokens y componentes en código | Sí, siguiendo este archivo |
-| Página web de la documentación y copia en los archivos del proyecto de Claude | Copias de consulta, que pueden estar desfasadas | No |
+| Copia en los archivos del proyecto de Claude | Copia de consulta, que puede estar desfasada | No |
 
 ### Orden de un cambio
 
