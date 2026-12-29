@@ -448,7 +448,7 @@ Texto con `body-sm/semibold` (14 px) en todos los estados.
 
 **Comportamiento:** en las pestañas inactivas el subrayado sigue ocupando su sitio, sin relleno, para que el texto no salte al cambiar de pestaña.
 
-**Notas:** lleva subrayado y no píldora para distinguirse de league-tab. Sin padding lateral, el contorno de foco queda muy pegado al texto; en código se separará un poco, con una medida por confirmar.
+**Notas:** lleva subrayado y no píldora para distinguirse de league-tab. Sin padding lateral, el contorno de foco queda muy pegado al texto; en código se separa 2 px (sin token).
 
 ---
 
@@ -506,9 +506,10 @@ El ancho de referencia es el que queda libre dentro de team-panel; allí se usa 
 - El local va siempre primero, juegue donde juegue el equipo elegido, y los goles siguen ese mismo orden.
 - En scheduled, desktop y tablet muestran «vs» en lugar del marcador. El resultado se oculta, pero conserva su espacio. En mobile se ocultan los goles y el resultado, sin «vs».
 - La fecha de un partido jugado es día y mes («13 dic»). La de uno programado añade la hora («03 ene, 16:15»). Si la hora no está fijada, se muestra solo el día.
+- Un partido en juego, aplazado, suspendido, cancelado o retrasado usa la disposición de scheduled con un texto corto: «En juego», «Aplazado», «Suspendido», «Cancelado» o «Retrasado». En desktop y tablet sustituye al «vs», con su mismo estilo. En mobile va debajo de la fecha, en `label-xs/semibold` y `color/text/secondary`.
 - Un nombre que no cabe se corta con «…».
 
-**Notas:** los nombres y escudos son datos de muestra. El semibold del equipo elegido se pone a mano en cada instancia. En mobile, los 120 px del nombre dejan sitio para todos los equipos de La Liga 2026/27; de las cinco ligas se cortan 10 de 96, los más largos. Por confirmar: cómo se muestra un partido en juego, aplazado o suspendido, que no tiene variante.
+**Notas:** los nombres y escudos son datos de muestra. El semibold del equipo elegido se pone a mano en cada instancia. En mobile, los 120 px del nombre dejan sitio para todos los equipos de La Liga 2026/27; de las cinco ligas se cortan 10 de 96, los más largos. Los estados especiales (en juego, aplazado…) no tienen variante en Figma: solo cambia el texto.
 
 ---
 
@@ -576,7 +577,7 @@ Panel que se abre bajo un equipo de la tabla, con sus partidos en pestañas. La 
 | Pie | FILL, padding 16 arriba y abajo | Igual | `space/16` |
 | Mensaje | FILL, padding 24 arriba y abajo, 0 a los lados | Igual | `space/24`, `space/0` |
 
-Los gaps de la raíz y de la tarjeta son 0 (`space/0`). Con cinco partidos, el panel mide 373 px de alto en desktop; con un mensaje, 133 px en las tres variantes.
+Los gaps de la raíz y de la tarjeta son 0 (`space/0`). Con cinco partidos, el panel mide 373 px de alto en desktop; con un mensaje, 133 px en las tres variantes. En mobile, con cinco partidos, mide 538 px.
 
 **Alineación:** las pestañas, su línea, las fechas y las líneas de los partidos empiezan en el mismo punto. El botón y el mensaje van centrados en horizontal.
 
