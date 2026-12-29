@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import MatchRow from './MatchRow'
-import PanelMessage from './PanelMessage'
+import StatusMessage from './StatusMessage'
 import ShowMoreButton from './ShowMoreButton'
 import { useTeamSchedule } from '../hooks/useTeamSchedule'
 
@@ -10,9 +10,9 @@ function MatchList({ leagueId, teamId, ourTeamName, ourTeamLogo, type }) {
   const { matches, status } = useTeamSchedule(leagueId, teamId, type)
   const [showAll, setShowAll] = useState(false)
 
-  if (status === 'loading') return <PanelMessage>Cargando partidos...</PanelMessage>
-  if (status === 'error') return <PanelMessage>No se pudieron cargar los partidos.</PanelMessage>
-  if (matches.length === 0) return <PanelMessage>No hay partidos disponibles.</PanelMessage>
+  if (status === 'loading') return <StatusMessage>Cargando partidos...</StatusMessage>
+  if (status === 'error') return <StatusMessage>No se pudieron cargar los partidos.</StatusMessage>
+  if (matches.length === 0) return <StatusMessage>No hay partidos disponibles.</StatusMessage>
 
   const displayedMatches = showAll ? matches : matches.slice(0, INITIAL_VISIBLE)
 

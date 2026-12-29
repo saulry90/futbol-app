@@ -19,12 +19,24 @@ Abre en tu navegador: **http://localhost:5173**
 
 En la terminal donde corre `npm run dev`, presiona `Ctrl + C`.
 
+## Cómo ver los componentes en Storybook
+
+Storybook muestra cada componente por separado, con datos de muestra y sin conexión con ESPN.
+
+```bash
+npm run storybook
+```
+
+Abre en tu navegador: **http://localhost:6006**. Los componentes están en el menú de la izquierda, dentro de «Componentes». Para pararlo, presiona `Ctrl + C` en la terminal.
+
 ## Scripts
 
 - `npm run dev`: servidor de desarrollo
 - `npm run build`: genera la versión de producción
 - `npm run preview`: sirve localmente la versión generada
 - `npm run lint`: revisa el código con oxlint
+- `npm run storybook`: abre Storybook en modo desarrollo
+- `npm run build-storybook`: genera la versión web de Storybook
 - `npm test`: ejecuta los tests (`node --test`)
 
 En cada PR, GitHub ejecuta automáticamente `lint`, los tests y el build (`.github/workflows/ci.yml`).
@@ -57,7 +69,7 @@ src/
 │   ├── MatchRow.jsx        → fila de un partido
 │   ├── ResultBadge.jsx     → resultado del partido (G, E o P)
 │   ├── ShowMoreButton.jsx  → botón "Mostrar más"
-│   └── PanelMessage.jsx    → mensajes del panel (carga, vacío y error)
+│   └── StatusMessage.jsx   → mensajes de la tabla y del panel (carga, vacío y error)
 ├── App.jsx                 → componente raíz, compone todo
 ├── main.jsx                → punto de entrada
 └── index.css               → carga de Tailwind CSS
