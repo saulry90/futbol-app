@@ -43,7 +43,7 @@ src/
 │   ├── leagues.js          → las 5 ligas (datos separados de la UI)
 │   └── zones.js            → nombres y colores de las zonas de la tabla
 ├── utils/
-│   ├── matchHelpers.js     → formato de fechas y color del resultado
+│   ├── matchHelpers.js     → formato de fechas, resultado y estado
 │   ├── matchHelpers.test.js → tests de matchHelpers
 │   ├── zoneHelpers.js      → reglas que corrigen las zonas de ESPN
 │   └── zoneHelpers.test.js → tests de zoneHelpers
@@ -51,8 +51,13 @@ src/
 │   ├── Header.jsx          → encabezado de la app
 │   ├── LeagueNav.jsx       → tabs de selección de liga
 │   ├── StandingsTable.jsx  → tabla de posiciones y leyenda de zonas
-│   ├── TeamSchedule.jsx    → panel con pestañas de un equipo
-│   └── MatchList.jsx       → lista de partidos (últimos o próximos)
+│   ├── TeamPanel.jsx       → panel con pestañas de un equipo
+│   ├── TeamPanelTab.jsx    → pestaña del panel
+│   ├── MatchList.jsx       → lista de partidos (últimos o próximos)
+│   ├── MatchRow.jsx        → fila de un partido
+│   ├── ResultBadge.jsx     → resultado del partido (G, E o P)
+│   ├── ShowMoreButton.jsx  → botón "Mostrar más"
+│   └── PanelMessage.jsx    → mensajes del panel (carga, vacío y error)
 ├── App.jsx                 → componente raíz, compone todo
 ├── main.jsx                → punto de entrada
 └── index.css               → carga de Tailwind CSS

@@ -6,7 +6,7 @@ Este archivo es la única versión que se edita. Antes de cambiar algo, lee [Reg
 
 ## Fundamentos
 
-La colección `standings` tiene 38 variables: 16 colores que apuntan a los 10 de la colección primitives, 17 valores de espaciado y 5 radios. Todos están enlazados a variables. Tiene un solo modo (light), que es lo que permite el plan Starter.
+La colección `standings` tiene 41 variables: 19 colores que apuntan a los 10 de la colección primitives, 17 valores de espaciado y 5 radios. Todos están enlazados a variables. Tiene un solo modo (light), que es lo que permite el plan Starter.
 
 ### Color
 
@@ -29,6 +29,9 @@ La columna «Descripción en Figma» se copia tal cual en el campo Description d
 | `color/zone/conference-league` | `green/500` | Zona Conference League | Indicador de la zona de Conference League. |
 | `color/zone/relegation` | `red/600` | Descenso | Indicador de la zona de descenso. |
 | `color/zone/none` | `black` | Equipo sin zona | Indicador de equipo sin zona. |
+| `color/result/win` | `green/500` | Partido ganado | Indicador de partido ganado. |
+| `color/result/draw` | `neutral/500` | Partido empatado | Indicador de partido empatado. |
+| `color/result/loss` | `red/600` | Partido perdido | Indicador de partido perdido. |
 | `color/brand/sports` | `red/700` | Barra superior deportiva | Color de marca deportiva. |
 | `color/action/selected` | `neutral/900` | Elemento seleccionado | Elemento seleccionado. |
 | `color/action/focus` | `red/700` | Contorno de foco de teclado | Contorno de foco de teclado. |
@@ -371,6 +374,235 @@ Tabla de clasificación con cabecera, 20 filas de muestra y leyenda. La propieda
 
 ---
 
+### result-badge
+
+Resultado de un partido para el equipo elegido: ganado (G), empatado (E) o perdido (P). La propiedad result cambia la letra y el color.
+
+**Anatomía:** un cuadrado con una letra (result-badge\_\_label).
+
+**Propiedades**
+
+| Propiedad | Valores |
+| --- | --- |
+| `result` | win, draw, loss |
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | 24 × 24 px, fijo | — |
+| Padding y gap | 0 | `space/0` |
+| Radio | 8 | `radius/8` |
+
+**Alineación:** la letra va centrada en horizontal y en vertical.
+
+**Color y tipografía**
+
+| `result` | Letra | Fondo | Texto |
+| --- | --- | --- | --- |
+| win | G | `color/result/win` | `color/text/primary` |
+| draw | E | `color/result/draw` | `color/text/inverse` |
+| loss | P | `color/result/loss` | `color/text/inverse` |
+
+Texto con `label-xs/semibold` (12 px).
+
+**Notas:** la letra acompaña al color para que el resultado se entienda sin distinguir el rojo del verde. El texto sobre verde es oscuro por contraste: unos 7,9:1. Sobre gris y rojo es blanco, con unos 4,8:1. Los tres cumplen AA para texto normal.
+
+---
+
+### team-panel-tab
+
+Pestaña del panel del equipo. La propiedad state indica si está activa o inactiva, e interaction cubre reposo, hover y foco. El texto llega desde label.
+
+**Anatomía:** un texto (team-panel-tab\_\_label) y, debajo, el subrayado (team-panel-tab\_\_indicator).
+
+**Propiedades**
+
+| Propiedad | Valores | Por defecto |
+| --- | --- | --- |
+| `state` | active, inactive | — |
+| `interaction` | default, hover, focus | — |
+| `label` | Texto | «Últimos partidos» |
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Auto layout vertical en hug, 43 px de alto | — |
+| Padding | 12 arriba, 0 abajo y a los lados | `space/12`, `space/0` |
+| Gap entre texto y subrayado | 12 | `space/12` |
+| Subrayado | 2 px de alto, ancho del texto (FILL) | — |
+
+**Alineación:** el texto y el subrayado empiezan en el mismo punto y miden lo mismo de ancho.
+
+**Color y tipografía**
+
+| Estado | Texto | Subrayado |
+| --- | --- | --- |
+| active · default y hover | `color/text/primary` | `color/action/selected` |
+| inactive · default | `color/text/secondary` | Sin relleno |
+| inactive · hover | `color/text/primary` | Sin relleno |
+| focus (ambos estados) | Igual que default, con contorno exterior de 2 px en `color/action/focus` | Igual que default |
+
+Texto con `body-sm/semibold` (14 px) en todos los estados.
+
+**Comportamiento:** en las pestañas inactivas el subrayado sigue ocupando su sitio, sin relleno, para que el texto no salte al cambiar de pestaña.
+
+**Notas:** lleva subrayado y no píldora para distinguirse de league-tab. Sin padding lateral, el contorno de foco queda muy pegado al texto; en código se separa 2 px (sin token).
+
+---
+
+### match-row
+
+Fila de un partido en el panel del equipo. La propiedad status indica si se ha jugado o está programado, y device adapta la disposición a cada pantalla. El nombre del equipo elegido va en semibold.
+
+**Anatomía:** en desktop y tablet, fecha · equipo local (nombre y escudo) · marcador · equipo visitante (escudo y nombre) · resultado. En mobile, fecha · equipos (match-row\_\_teams, con el local encima del visitante) · resultado; cada equipo lleva escudo, nombre y sus goles (match-row\_\_team-score). El resultado es una instancia de result-badge.
+
+**Propiedades**
+
+| Propiedad | Valores | Se usa en |
+| --- | --- | --- |
+| `device` | desktop, tablet, mobile | — |
+| `status` | finished, scheduled | — |
+| `date` | Texto | Todas |
+| `home` y `away` | Texto, nombre del local y del visitante | Todas |
+| `score` | Texto, los dos goles juntos («5 - 0») | desktop y tablet · finished |
+| `home-score` y `away-score` | Texto, los goles de cada equipo | mobile · finished |
+
+**Medidas y espaciado**
+
+| Elemento | desktop y tablet | mobile | Token |
+| --- | --- | --- | --- |
+| Raíz | Alto fijo 48 px | Alto en hug, 81 px | — |
+| Ancho de referencia | 944 px en desktop y 656 px en tablet | 310 px | — |
+| Padding | 0 | 12 arriba y abajo, 0 a los lados | `space/0`, `space/12` |
+| Gap | 16 | 12 | `space/16`, `space/12` |
+| Línea inferior | 1 px, interior | Igual | — |
+| Fecha | 112 px | 64 px | — |
+| Marcador | 64 px | No hay; goles de 20 px en cada equipo | — |
+| Resultado | 112 px | Hug, 24 px | — |
+| Equipo | FILL, gap 8 entre escudo y nombre | FILL, gap 8 entre escudo, nombre y goles | `space/8` |
+| Gap entre los dos equipos | — | 4 | `space/4` |
+| Nombre | FILL | 120 px en finished, FILL en scheduled | — |
+| Escudo | 22 × 26 px, como en standings-team-row | Igual | — |
+
+El ancho de referencia es el que queda libre dentro de team-panel; allí se usa FILL.
+
+**Alineación:** todo va centrado en vertical. En desktop y tablet, la fecha y el resultado miden lo mismo para que el marcador quede en el centro de la fila; el local se alinea a la derecha y el visitante a la izquierda, los dos pegados al marcador. En mobile, los equipos y los goles van a la izquierda, y el resultado queda en el borde derecho.
+
+**Color y tipografía**
+
+| Elemento | Color | Estilo de texto |
+| --- | --- | --- |
+| Fecha | `color/text/secondary` | `body-sm/regular` |
+| Equipo elegido | `color/text/primary` | `body-sm/semibold` |
+| Rival | `color/text/primary` | `body-sm/regular` |
+| Marcador y goles | `color/text/primary` | `body-sm/semibold` |
+| «vs» | `color/text/secondary` | `body-sm/regular` |
+| Línea inferior | `color/surface/subtle` | — |
+
+**Comportamiento**
+
+- El local va siempre primero, juegue donde juegue el equipo elegido, y los goles siguen ese mismo orden.
+- En scheduled, desktop y tablet muestran «vs» en lugar del marcador. El resultado se oculta, pero conserva su espacio. En mobile se ocultan los goles y el resultado, sin «vs».
+- La fecha de un partido jugado es día y mes («13 dic»). La de uno programado añade la hora («03 ene, 16:15»). Si la hora no está fijada, se muestra solo el día.
+- Un partido en juego, aplazado, suspendido, cancelado o retrasado usa la disposición de scheduled con un texto corto: «En juego», «Aplazado», «Suspendido», «Cancelado» o «Retrasado». En desktop y tablet sustituye al «vs», con su mismo estilo. En mobile va debajo de la fecha, en `label-xs/semibold` y `color/text/secondary`.
+- Un nombre que no cabe se corta con «…».
+
+**Notas:** los nombres y escudos son datos de muestra. El semibold del equipo elegido se pone a mano en cada instancia. En mobile, los 120 px del nombre dejan sitio para todos los equipos de La Liga 2026/27; de las cinco ligas se cortan 10 de 96, los más largos. Los estados especiales (en juego, aplazado…) no tienen variante en Figma: solo cambia el texto.
+
+---
+
+### show-more-button
+
+Botón que muestra u oculta el resto de partidos del panel. La propiedad interaction cubre reposo, hover y foco. El texto llega desde label: «Mostrar más» o «Mostrar menos».
+
+**Anatomía:** un texto (show-more-button\_\_label).
+
+**Propiedades**
+
+| Propiedad | Valores | Por defecto |
+| --- | --- | --- |
+| `interaction` | default, hover, focus | — |
+| `label` | Texto | «Mostrar más» |
+
+**Medidas y espaciado**
+
+| Elemento | Valor | Token |
+| --- | --- | --- |
+| Raíz | Hug, 33 px de alto | — |
+| Padding | 16 horizontal, 8 vertical | `space/16`, `space/8` |
+| Gap | 0 | `space/0` |
+| Radio | 999 | `radius/999` |
+
+**Color y tipografía**
+
+| `interaction` | Fondo | Texto |
+| --- | --- | --- |
+| default | `color/surface/subtle` | `color/text/primary` |
+| hover | `color/action/selected` | `color/text/inverse` |
+| focus | Igual que default, con contorno exterior de 2 px en `color/action/focus` | Igual que default |
+
+Texto con `body-sm/semibold` (14 px) en todos los estados.
+
+**Comportamiento:** el panel muestra 5 partidos y el botón aparece solo si hay más. Al pulsarlo se ven todos y el texto pasa a «Mostrar menos».
+
+**Notas:** no hay un token propio para el hover de un botón, así que reutiliza el color de elemento seleccionado.
+
+---
+
+### team-panel
+
+Panel que se abre bajo un equipo de la tabla, con sus partidos en pestañas. La propiedad device adapta la disposición a cada pantalla y content elige entre la lista de partidos y un mensaje. El texto del mensaje llega desde message.
+
+**Anatomía:** un marco con una tarjeta (team-panel\_\_card). Dentro, las pestañas (team-panel\_\_tabs, tres instancias de team-panel-tab) y el contenido: en matches, la lista (team-panel\_\_matches, instancias de match-row) y el pie (team-panel\_\_footer, con show-more-button); en message, un texto (team-panel\_\_message).
+
+**Propiedades**
+
+| Propiedad | Valores | Por defecto |
+| --- | --- | --- |
+| `device` | desktop, tablet, mobile | — |
+| `content` | matches, message | — |
+| `message` | Texto | «Cargando partidos...» |
+
+**Medidas y espaciado**
+
+| Elemento | desktop y tablet | mobile | Token |
+| --- | --- | --- | --- |
+| Raíz | Ancho de referencia 1000 px en desktop y 712 px en tablet, alto en hug, radio 0 | 358 px | `radius/0` |
+| Padding de la raíz | 12 | Igual | `space/12` |
+| Tarjeta | FILL, padding lateral 16, radio 8 | Padding lateral 12 | `space/16`, `space/12`, `radius/8` |
+| Pestañas | FILL, gap 24, padding 0, línea inferior interior de 1 px | Igual, con recorte activado | `space/24`, `space/0` |
+| Lista | FILL, padding 0, gap 0 | Igual | `space/0` |
+| Pie | FILL, padding 16 arriba y abajo | Igual | `space/16` |
+| Mensaje | FILL, padding 24 arriba y abajo, 0 a los lados | Igual | `space/24`, `space/0` |
+
+Los gaps de la raíz y de la tarjeta son 0 (`space/0`). Con cinco partidos, el panel mide 373 px de alto en desktop; con un mensaje, 133 px en las tres variantes. En mobile, con cinco partidos, mide 538 px.
+
+**Alineación:** las pestañas, su línea, las fechas y las líneas de los partidos empiezan en el mismo punto. El botón y el mensaje van centrados en horizontal.
+
+**Color y tipografía**
+
+| Elemento | Color | Estilo de texto |
+| --- | --- | --- |
+| Fondo de la raíz | `color/surface/subtle` | — |
+| Fondo de la tarjeta | `color/background/page` | — |
+| Línea de las pestañas | `color/surface/subtle` | — |
+| Mensaje | `color/text/secondary` | `body-sm/regular` |
+
+**Comportamiento:** se abre bajo la fila del equipo al pulsarla y empuja hacia abajo el resto de la tabla. Empieza en «Últimos partidos». En móvil las tres pestañas no caben: «Estadísticas» queda cortada como pista y la fila se desplaza en horizontal, igual que league-tabs. El scroll se implementa en código; en Figma no hay prototipo.
+
+| Cuándo | `message` |
+| --- | --- |
+| Mientras cargan los partidos | «Cargando partidos...» |
+| No hay partidos | «No hay partidos disponibles.» |
+| Falla la carga | «No se pudieron cargar los partidos.» |
+| Pestaña Estadísticas, por ahora | «Próximamente.» |
+
+**Notas:** la tarjeta blanca sobre el marco gris separa el panel de las filas de arriba y abajo, tengan o no resaltado. También mantiene el contraste del texto secundario: 4,8:1 sobre blanco, frente a 4,4:1 sobre el gris, que no llega a AA. La pestaña Estadísticas aún no tiene contenido diseñado.
+
+---
+
 ## Pantallas
 
 Tres marcos: standings/page/desktop-1440, standings/page/tablet-768 y standings/page/mobile-390. Cada uno apila page-header, page-main y page-footer con auto layout vertical, alto en Hug, padding 0, recorte activado y fondo color/background/page. La cabecera y el pie ocupan todo el ancho.
@@ -386,6 +618,12 @@ page-main contiene league-tabs y standings-table (que incluye la leyenda). Ancho
 En móvil, la leyenda ocupa dos líneas y la tabla mide 1066 px de alto en lugar de 1039. Hug lo absorbe.
 
 Pestañas en móvil: Serie A queda cortada, como pista de desplazamiento, y Ligue 1 queda fuera del ancho visible. No hay prototipo de scroll en Figma por ahora; en el código serán desplazables en horizontal.
+
+### Pantallas con el panel abierto
+
+Cada pantalla tiene una copia con team-panel abierto bajo la fila del Rayo Vallecano: standings/page/desktop-1440-panel-open, standings/page/tablet-768-panel-open y standings/page/mobile-390-panel-open. El panel va en FILL dentro de standings-table\_\_body, así que mide lo mismo que la tabla: 1000, 712 y 358 px.
+
+En estas copias, standings-table está separada de su componente, porque Figma no deja añadir capas dentro de una instancia. Si cambia standings-table, hay que rehacerlas; las filas, la cabecera, la leyenda y el panel sí siguen conectados.
 
 ---
 
@@ -426,6 +664,7 @@ Una fila por cambio, con la más reciente arriba. Se anota lo que cambia en el d
 
 | Fecha | Qué cambió | Por qué |
 | --- | --- | --- |
+| 29 dic 2026 | Panel del equipo: componentes `result-badge`, `team-panel-tab`, `match-row`, `show-more-button` y `team-panel`, colores `color/result/*` y tres pantallas con el panel abierto. | El panel existía en el código, pero no estaba diseñado ni documentado. |
 | 27 dic 2026 | `league-tabs`: se añade Ligue 1 como quinta pestaña. En código, las pestañas siguen el orden de esta ficha y la app se abre en La Liga. | La app ya tenía cinco ligas y aquí constaban cuatro; además, el orden no coincidía. |
 | 27 dic 2026 | `page-header`: el logo cambia con la liga activa y ocupa un área de 48 × 48. Imágenes de ESPN, salvo las de Serie A y Ligue 1. | En código el logo siempre decía «LALIGA», aunque la liga activa fuera otra. |
 | 27 dic 2026 | `page-header`: el icono de la barra es el SVG de Figma (`page-header__sports-icon`), también en código. | El código usaba un emoji provisional (⚽), que cambia de aspecto según el sistema. |

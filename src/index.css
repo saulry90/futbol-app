@@ -32,6 +32,9 @@
   --color-standings-zone-conference-league: var(--color-standings-green-500);
   --color-standings-zone-relegation: var(--color-standings-red-600);
   --color-standings-zone-none: var(--color-standings-black);
+  --color-standings-result-win: var(--color-standings-green-500);
+  --color-standings-result-draw: var(--color-standings-neutral-500);
+  --color-standings-result-loss: var(--color-standings-red-600);
   --color-standings-brand-sports: var(--color-standings-red-700);
   --color-standings-action-selected: var(--color-standings-neutral-900);
   --color-standings-action-focus: var(--color-standings-red-700);

@@ -1,34 +1,43 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { formatDate, formatDateTime, getResultColor } from './matchHelpers.js'
+import { formatDate, formatDateTime, getMatchResult, getStatusLabel } from './matchHelpers.js'
 
-test('getResultColor: una victoria se pinta en verde', () => {
-  assert.equal(getResultColor('2', '1'), 'text-green-600')
+test('getMatchResult: distingue victoria, empate y derrota', () => {
+  assert.equal(getMatchResult('2', '1'), 'win')
+  assert.equal(getMatchResult('1', '1'), 'draw')
+  assert.equal(getMatchResult('0', '3'), 'loss')
 })
 
-test('getResultColor: una derrota se pinta en rojo', () => {
-  assert.equal(getResultColor('0', '3'), 'text-red-600')
+test('getMatchResult: si falta algún marcador devuelve null', () => {
+  assert.equal(getMatchResult(undefined, '1'), null)
+  assert.equal(getMatchResult('1', null), null)
 })
 
-test('getResultColor: un empate se pinta en gris', () => {
-  assert.equal(getResultColor('1', '1'), 'text-slate-600')
+test('getMatchResult: compara números y no texto ("10" gana a "9")', () => {
+  assert.equal(getMatchResult('10', '9'), 'win')
 })
 
-test('getResultColor: si falta algún marcador devuelve cadena vacía', () => {
-  assert.equal(getResultColor(undefined, '1'), '')
-  assert.equal(getResultColor('1', null), '')
+test('getMatchResult: un 0-0 es un empate, no un dato ausente', () => {
+  assert.equal(getMatchResult('0', '0'), 'draw')
 })
 
-test('getResultColor: compara números y no texto ("10" gana a "9")', () => {
-  assert.equal(getResultColor('10', '9'), 'text-green-600')
+test('getMatchResult: un marcador que no es un número se trata como empate', () => {
+  assert.equal(getMatchResult('abc', '1'), 'draw')
 })
 
-test('getResultColor: un 0-0 es un empate, no un dato ausente', () => {
-  assert.equal(getResultColor('0', '0'), 'text-slate-600')
+test('getStatusLabel: un partido terminado o programado no necesita texto', () => {
+  assert.equal(getStatusLabel({ completed: true, state: 'post', status: 'Full Time' }), null)
+  assert.equal(getStatusLabel({ completed: false, state: 'pre', status: 'Scheduled' }), null)
 })
 
-test('getResultColor: un marcador que no es un número se trata como empate (comportamiento actual)', () => {
-  assert.equal(getResultColor('abc', '1'), 'text-slate-600')
+test('getStatusLabel: traduce los estados especiales', () => {
+  const postponed = { completed: false, state: 'post', statusName: 'STATUS_POSTPONED' }
+  assert.equal(getStatusLabel(postponed), 'Aplazado')
+  assert.equal(getStatusLabel({ completed: false, state: 'in', status: 'First Half' }), 'En juego')
+})
+
+test('getStatusLabel: un estado desconocido muestra el texto de ESPN', () => {
+  assert.equal(getStatusLabel({ completed: false, state: 'post', status: 'Forfeit' }), 'Forfeit')
 })
 
 test('formatDate: una fecha válida se muestra como día y mes', () => {

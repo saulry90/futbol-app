@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react'
 import StandingsLegend from './StandingsLegend'
 import StandingsTableHeader from './StandingsTableHeader'
 import StandingsTeamRow from './StandingsTeamRow'
-import TeamSchedule from './TeamSchedule'
+import TeamPanel from './TeamPanel'
 import { useStandings } from '../hooks/useStandings'
 import { zoneStyles } from '../data/zones'
 
@@ -56,14 +56,12 @@ function StandingsTable({ leagueId }) {
             {selectedTeam?.teamId === team.teamId && (
               <tr>
                 <td colSpan={8} className="p-0">
-                  <div className="p-3 bg-slate-50">
-                    <TeamSchedule
-                      leagueId={leagueId}
-                      teamId={team.teamId}
-                      ourTeamName={team.name}
-                      ourTeamLogo={team.logo}
-                    />
-                  </div>
+                  <TeamPanel
+                    leagueId={leagueId}
+                    teamId={team.teamId}
+                    ourTeamName={team.name}
+                    ourTeamLogo={team.logo}
+                  />
                 </td>
               </tr>
             )}

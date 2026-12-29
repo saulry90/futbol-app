@@ -140,7 +140,13 @@ test('fetchStandings: lanza un error si ESPN responde con fallo', async () => {
 
 // Crea un partido con la forma de ESPN (solo los campos que lee fetchTeamSchedule).
 // El equipo "10" juega en casa contra el "20".
-function event({ homeScore = '2', awayScore = '1', completed = true, state = 'post' } = {}) {
+function event({
+  homeScore = '2',
+  awayScore = '1',
+  completed = true,
+  state = 'post',
+  timeValid = true,
+} = {}) {
   const competitor = (id, name, homeAway, score) => ({
     team: { id, displayName: name, logos: [{ href: `https://logos.test/${id}.png` }] },
     homeAway,
@@ -155,7 +161,8 @@ function event({ homeScore = '2', awayScore = '1', completed = true, state = 'po
           competitor('10', 'Local', 'home', homeScore),
           competitor('20', 'Visitante', 'away', awayScore),
         ],
-        status: { type: { completed, state, description: 'Full Time' } },
+        timeValid,
+        status: { type: { name: 'STATUS_FULL_TIME', completed, state, description: 'Full Time' } },
       },
     ],
   }
@@ -177,6 +184,7 @@ test('fetchTeamSchedule: convierte un partido de ESPN en los campos que usa la a
 
   assert.deepEqual(matches[0], {
     date: '2026-03-01T12:00Z',
+    hasTime: true,
     opponent: 'Visitante',
     opponentLogo: 'https://logos.test/20.png',
     homeAway: 'home',
@@ -184,6 +192,7 @@ test('fetchTeamSchedule: convierte un partido de ESPN en los campos que usa la a
     oppScore: '1',
     completed: true,
     state: 'post',
+    statusName: 'STATUS_FULL_TIME',
     status: 'Full Time',
   })
 })
@@ -197,6 +206,14 @@ test('fetchTeamSchedule: si el equipo es el visitante, invierte rival, localía 
   assert.equal(matches[0].homeAway, 'away')
   assert.equal(matches[0].ourScore, '1')
   assert.equal(matches[0].oppScore, '2')
+})
+
+test('fetchTeamSchedule: indica si ESPN aún no ha fijado la hora', async () => {
+  mockSchedule([event({ completed: false, state: 'pre', timeValid: false })])
+
+  const matches = await fetchTeamSchedule('ger.1', '10', 'upcoming')
+
+  assert.equal(matches[0].hasTime, false)
 })
 
 test('fetchTeamSchedule: por defecto pide los partidos jugados, sin parámetros extra', async () => {

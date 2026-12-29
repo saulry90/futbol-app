@@ -56,6 +56,8 @@ export async function fetchTeamSchedule(leagueId, teamId, type = 'past') {
 
     return {
       date: event.date,
+      // ESPN rellena la hora aunque no esté fijada; en ese caso manda timeValid: false
+      hasTime: competition.timeValid !== false,
       opponent: opponent?.team.displayName,
       opponentLogo: opponent?.team.logos?.[0]?.href,
       homeAway: ourTeam?.homeAway,
@@ -63,6 +65,7 @@ export async function fetchTeamSchedule(leagueId, teamId, type = 'past') {
       oppScore: opponent?.score?.displayValue,
       completed: competition.status.type.completed,
       state: competition.status.type.state,
+      statusName: competition.status.type.name,
       status: competition.status.type.description,
     }
   })
