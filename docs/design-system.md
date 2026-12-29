@@ -161,7 +161,7 @@ Pie de página con el copyright.
 | Fondo | `color/surface/inverse` | — |
 | Texto | `color/text/inverse` | `label-xs/semibold` |
 
-**Notas:** el año del copyright se actualiza a mano hasta que haya un script.
+**Notas:** en Figma, el año del copyright es un texto fijo. En código se calcula solo, con el año actual.
 
 ---
 
@@ -310,7 +310,7 @@ Fila de la tabla de clasificación con posición, equipo, PJ, G, E, P, DG y punt
 
 **Comportamiento:** G, E y P se ocultan en mobile. En standings-table, is-highlighted se activa en las filas impares.
 
-**Notas:** el escudo es una hoja con los 20 escudos; cada fila recorta el suyo con un override de la instancia. Es un dato de muestra, como nombres y cifras. De dónde saldrá el escudo en el código está por confirmar.
+**Notas:** el escudo es una hoja con los 20 escudos; cada fila recorta el suyo con un override de la instancia. Es un dato de muestra, como nombres y cifras. En código, cada escudo es la imagen que ESPN envía con los datos del equipo.
 
 ---
 

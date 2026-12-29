@@ -4,7 +4,7 @@ Tablas de posiciones de las mejores ligas del mundo usando la API pública de ES
 
 ## Requisitos
 
-- Node.js 20.19 o superior (o 22.12 o superior)
+- Node.js 22.12 o superior (lo pide Storybook; para la app sola basta con 20.19)
 
 ## Cómo correr el proyecto
 
